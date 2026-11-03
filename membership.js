@@ -2,14 +2,6 @@
 /* Loaded from GitHub via jsDelivr. One line on the ChabadOne page:
    <script src="https://cdn.jsdelivr.net/gh/ClickCoSupport/coronado@main/membership/membership.js"></script> */
 
-/* ---- 0. Pull in the stylesheet that lives beside this file ---- */
-(function () {
-  var href = 'https://cdn.jsdelivr.net/gh/ClickCoSupport/coronado@main/membership.css';
-  if (document.querySelector('link[href="' + href + '"]')) return;
-  var l = document.createElement('link');
-  l.rel = 'stylesheet'; l.href = href;
-  document.head.appendChild(l);
-})();
 
 /* ---- 1. ChabadOne form redesign loader ---- */
 /* ChabadOne form redesign loader — membership form 6926340 only.
