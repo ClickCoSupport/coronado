@@ -184,7 +184,7 @@
       '</div>' +
       '<div class="cce-jbot">' +
       (e.ics ? '<a class="cce-cal" href="' + esc(e.ics) + '" rel="nofollow">Add to calendar<span class="cce-sr">: ' + esc(e.title) + '</span></a>' : '<span></span>') +
-      (e.more ? '<a class="cce-go" href="' + esc(e.more) + '" target="_blank" rel="noopener">More Info / RSVP' + ICON.arrowShort + '<span class="cce-sr"> about ' + esc(e.title) + '</span></a>' : '') +
+      (e.more ? '<a class="cce-go" href="' + esc(e.more) + '">More Info / RSVP' + ICON.arrowShort + '<span class="cce-sr"> about ' + esc(e.title) + '</span></a>' : '') +
       '</div></article>';
   }
 
