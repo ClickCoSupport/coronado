@@ -105,7 +105,7 @@ body.cce-wide .co_local_menu{display:none!important}
 #cce .cce-pill[aria-pressed="true"]{background:#fff;color:var(--ap-ink);box-shadow:0 3px 8px rgba(0,0,0,.12),0 3px 1px rgba(0,0,0,.04)}
 #cce .cce-list{gap:22px}
 #cce .cce-card.cce-job{border-radius:24px;box-shadow:none;padding:28px 28px 26px;transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s cubic-bezier(.2,.8,.2,1)}
-#cce .cce-card.cce-job:hover{transform:scale(1.015);box-shadow:none}
+#cce .cce-card.cce-job:hover{transform:translateY(-3px);box-shadow:none}
 #cce .cce-card.cce-job[hidden]{display:none}
 #cce .cce-card.cce-job:has(.cce-go){cursor:pointer}
 #cce .cce-job .cce-go::after{content:"";position:absolute;inset:0;border-radius:inherit}
