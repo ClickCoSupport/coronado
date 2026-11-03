@@ -1,11 +1,11 @@
-/* Chabad of Coronado: custom events feed (v15)
+/* Chabad of Coronado: custom events feed (v16)
    Rebuilds the Chabad.org calendar Events view as a card grid with category filters.
    Exits immediately on every other page. */
 (function () {
   var CONFIG = {
     hideUncategorized: true,  // hides yahrzeits and other entries with no category
     showShabbatTimes: true,   // candle lighting / Shabbat ends strip above the events
-    fullWidth: true,          // widen the events column and move the sidebar below it on desktop
+    fullWidth: true,          // hide the sidebar and let the events use the full page width
     lookaheadPages: 3         // extra calendar pages read to see where a series ends
   };
 
@@ -175,9 +175,9 @@
     var start = (e.time || '').split(' to ')[0];
     return '<article class="cce-card cce-job" data-cat="' + esc(e.cat) + '" style="' + catVars(color) + '">' +
       '<div class="cce-jtop">' +
+      (e.catName ? '<span class="cce-tag-cat">' + esc(e.catName) + '</span>' : '') +
       '<div class="cce-jmeta"><span>' + esc(range) + '</span>' +
       (start ? '<span>' + ICON.clock + esc(start) + '</span>' : '') + '</div>' +
-      (e.catName ? '<span class="cce-tag-cat">' + esc(e.catName) + '</span>' : '') +
       '<h3 class="cce-title">' + esc(e.title) + '</h3>' +
       (g.label ? '<span class="cce-rec">' + esc(g.label) + '</span>' : '') +
       (e.desc ? '<p class="cce-desc">' + esc(e.desc) + '</p>' : '') +

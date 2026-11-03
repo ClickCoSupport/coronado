@@ -1,4 +1,4 @@
-/* Chabad of Coronado: custom events feed (v15)
+/* Chabad of Coronado: custom events feed (v16)
    Runs only on the calendar Events view; styles apply only to #cce, which events-feed.js creates. */
 #cce{--cce-blue:#317cb8;--cce-blue-dark:#235f8c;--cce-gold:#E2A21F;--cce-ink:#1c2a35;--cce-sub:#5f6c76;--cce-mute:#8a959d;--cce-line:#e7eaed;--cce-soft:#f4f6f8;container-type:inline-size;margin:8px 0 48px;color:var(--cce-ink);font-family:'Muli','Mulish',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
 #cce *{box-sizing:border-box}
@@ -42,7 +42,7 @@
 #cce .cce-cal{justify-content:center;min-height:40px;padding:8px 0 0}
 #calendar.cce-hide,.filter-container.cce-hide{display:none!important}
 body.cce-wide #co_body_container{float:none!important;width:auto!important;max-width:none!important}
-body.cce-wide .co_local_menu{float:none!important;clear:both;width:auto!important;margin-top:40px}
+body.cce-wide .co_local_menu{display:none!important}
 @container (max-width:860px){#cce .cce-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @container (max-width:540px){#cce .cce-list{grid-template-columns:1fr}}
 @media (max-width:767px){
@@ -105,19 +105,21 @@ body.cce-wide .co_local_menu{float:none!important;clear:both;width:auto!importan
 #cce .cce-pill[aria-pressed="true"]{background:#fff;color:var(--ap-ink);box-shadow:0 3px 8px rgba(0,0,0,.12),0 3px 1px rgba(0,0,0,.04)}
 #cce .cce-list{gap:22px}
 #cce .cce-card.cce-job{border-radius:24px;box-shadow:none;padding:28px 28px 26px;transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s cubic-bezier(.2,.8,.2,1)}
-#cce .cce-card.cce-job:hover{transform:scale(1.015);box-shadow:0 14px 38px rgba(0,0,0,.08)}
-#cce .cce-jmeta{gap:2px;margin-bottom:14px}
+#cce .cce-card.cce-job:hover{transform:scale(1.015);box-shadow:none}
+#cce .cce-card.cce-job:has(.cce-go){cursor:pointer}
+#cce .cce-job .cce-go::after{content:"";position:absolute;inset:0;border-radius:inherit}
+#cce .cce-jmeta{gap:2px;margin-bottom:14px;padding-right:0}
 #cce .cce-jmeta span,#cce .cce-jmeta span + span{color:var(--ap-gray);font-weight:600}
 #cce .cce-jmeta span:first-child{color:var(--ap-ink)}
 #cce .cce-jmeta svg{display:none}
-#cce .cce-job .cce-tag-cat{top:28px;right:26px;border:0;background:none;padding:0;font-size:12px;font-weight:700;color:var(--cat-ink)}
+#cce .cce-job .cce-tag-cat{position:static;align-self:flex-start;margin:0 0 10px;border:0;background:none;padding:0;font-size:12px;font-weight:700;color:var(--cat-ink)}
 #cce .cce-job .cce-title{font-size:25px;line-height:1.12;letter-spacing:-.028em;margin:0 0 8px}
 #cce .cce-job .cce-rec{background:none;padding:0;border-radius:0;margin:0 0 12px;font-size:13px;font-weight:600;color:var(--ap-gray)}
 #cce .cce-job .cce-desc{font-size:15px;line-height:1.47;color:var(--ap-gray)}
 #cce .cce-jbot{border-top:0;padding-top:0;margin-top:24px;align-items:flex-start}
 #cce .cce-jbot .cce-go{border-radius:980px;padding:10px 20px;min-height:44px;font-size:14px;font-weight:700;gap:6px}
 #cce .cce-jbot .cce-go:hover{filter:brightness(1.08)}
-@media (max-width:767px){#cce{padding:16px 14px 20px;border-radius:22px}#cce .cce-card.cce-job{padding:24px 22px 22px;border-radius:20px}#cce .cce-job .cce-tag-cat{top:24px;right:20px}#cce .cce-jbot{align-items:stretch}#cce .cce-jbot .cce-go{justify-content:center}}
+@media (max-width:767px){#cce{padding:16px 14px 20px;border-radius:22px}#cce .cce-card.cce-job{padding:24px 22px 22px;border-radius:20px}#cce .cce-jbot{align-items:stretch}#cce .cce-jbot .cce-go{justify-content:center}}
 @media (prefers-reduced-motion:reduce){#cce .cce-card.cce-job:hover{transform:none}}
 
 /* Keep Chabad.org site styles from leaking into the feed */
