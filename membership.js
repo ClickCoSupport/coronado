@@ -4,7 +4,7 @@
 
 /* ---- 0. Pull in the stylesheet that lives beside this file ---- */
 (function () {
-  var href = 'https://cdn.jsdelivr.net/gh/ClickCoSupport/coronado@main/membership/membership.css';
+  var href = 'https://cdn.jsdelivr.net/gh/ClickCoSupport/coronado@main/membership.css';
   if (document.querySelector('link[href="' + href + '"]')) return;
   var l = document.createElement('link');
   l.rel = 'stylesheet'; l.href = href;
