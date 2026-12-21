@@ -175,6 +175,13 @@
 
         wrap.insertBefore(el('div', 'amount-head', 'Choose your monthly gift'), wrap.firstChild);
 
+        /* "$1000" -> "$1,000" on the preset labels */
+        var presetLabels = wrap.querySelectorAll('.form-radio-item label span');
+        for (var pl = 0; pl < presetLabels.length; pl++) {
+          var n = num(presetLabels[pl].textContent);
+          if (n && /^\s*\$?\s*[\d,]+(\.\d+)?\s*$/.test(presetLabels[pl].textContent)) presetLabels[pl].textContent = money(n);
+        }
+
         if (otherRadio && otherInput) {
           otherInput.placeholder = 'Amount';
           otherInput.setAttribute('inputmode', 'decimal');
