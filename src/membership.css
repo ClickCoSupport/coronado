@@ -218,7 +218,7 @@ form[name=form_6926340]:not(#_):not(#_) li#id_74 { margin-top: 0; }
 
 /* ---------- Level rows (Chai / Gold / Platinum / Founder) ---------- */
 /* Brand: Pacific #1a2336 · Golden #c1924c · Lilac #5f7ea8 · Horizon #86a4be · Sandstone #dcd0bc · Pearl #fbf4e9
-   Fonts (Adobe kit fhc4piu, loaded by the site): Alverata for the page title, Ariana Pro for body and dollar amounts, Serenity for level names and the Custom amount tile */
+   Fonts (Adobe kit fhc4piu, loaded by the site): Alverata for titles and level names, Ariana Pro for everything else */
 form[name=form_6926340]:not(#_):not(#_) {
   --pacific: #1a2336;
   --golden: #c1924c;
@@ -230,7 +230,6 @@ form[name=form_6926340]:not(#_):not(#_) {
   --soft-ink: rgb(26 35 54 / 0.6);
   --head-font: 'alverata', Georgia, serif;
   --body-font: 'ariana-pro', sans-serif;
-  --num-font: 'serenity', sans-serif;
   --panel-x: 32px;
   --tier-cols: 20px minmax(150px, 225px) minmax(190px, 262px) minmax(0, 1fr);
   --tier-gap: 18px;
@@ -251,8 +250,7 @@ form[name=form_6926340]:not(#_):not(#_) li#id_95 {
   border: 0; border-radius: 24px; background: var(--pearl); font-family: var(--body-font); font-weight: 600; color: var(--pacific);
 }
 form[name=form_6926340]:not(#_):not(#_) li#id_95 * { font-family: inherit; }
-/* dollar amounts use the body font (Ariana Pro); level names and the Custom amount tile use Serenity */
-form[name=form_6926340]:not(#_):not(#_) li#id_95 .seg-other-label { font-family: var(--num-font); }
+/* everything in the level panel uses the body font (Ariana Pro) except the level names (Alverata) */
 form[name=form_6926340]:not(#_):not(#_) div#label_95,
 form[name=form_6926340]:not(#_):not(#_) div#cid_95 > .form-single-column > .form-radio-item > label { display: none !important; }
 form[name=form_6926340]:not(#_):not(#_) div#cid_95 { display: block; float: none; width: 100%; margin: 0; }
@@ -305,7 +303,7 @@ form[name=form_6926340]:not(#_):not(#_) div#cid_95 > .form-single-column > .form
 form[name=form_6926340]:not(#_):not(#_) div#cid_95 > .form-single-column > .form-radio-item:has(> input:focus-visible) .tier-dot { box-shadow: 0 0 0 4px rgb(193 146 76 / 0.25); }
 
 form[name=form_6926340]:not(#_):not(#_) li#id_95 .tier-name {
-  grid-column: 2; grid-row: 1; margin: 0; font-family: var(--num-font); font-size: 26px; font-weight: 500; line-height: 1.2; color: var(--pacific);
+  grid-column: 2; grid-row: 1; margin: 0; font-family: var(--head-font); font-size: 26px; font-weight: 400; line-height: 1.2; color: var(--pacific);
 }
 
 form[name=form_6926340]:not(#_):not(#_) .tier-price { grid-column: 3; grid-row: 1; display: flex; flex-wrap: wrap; align-items: baseline; margin: 0; }
