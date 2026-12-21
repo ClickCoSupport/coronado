@@ -342,7 +342,16 @@
     }
     var tierRadios = Array.prototype.filter.call(form.querySelectorAll('#cid_95 input[type="radio"]'), function (r) { return /^q95(_|$)/.test(r.name || ''); });
     for (var r = 0; r < tierRadios.length; r++) {
-      tierRadios[r].addEventListener('change', function () { clearAmounts((RANGES[key(this.value)] || {}).amounts); update(); });
+      tierRadios[r].addEventListener('change', function () {
+        var cid = (RANGES[key(this.value)] || {}).amounts;
+        clearAmounts(cid);
+        /* start on the level's lowest amount, unless one is already picked */
+        if (cid && !form.querySelector('#' + cid + ' input[type="radio"]:checked')) {
+          var lowest = form.querySelector('#' + cid + ' input[type="radio"]:not(.form-radio-other)');
+          if (lowest) lowest.click();
+        }
+        update();
+      });
     }
     (function () {
       var watch = [];
