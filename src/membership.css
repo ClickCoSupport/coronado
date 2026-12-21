@@ -254,16 +254,16 @@ form[name=form_6926340]:not(#_):not(#_) .tier-cols {
 form[name=form_6926340]:not(#_):not(#_) .tier-cols span:first-child { grid-column: 2; }
 
 /* the row */
-form[name=form_6926340]:not(#_):not(#_) div#cid_95 .form-radio-item {
+form[name=form_6926340]:not(#_):not(#_) div#cid_95 > .form-single-column > .form-radio-item {
   display: block !important; width: 100%; height: auto !important; margin: 0; padding: 0 !important;
   border: 1px solid #e3e5ea; border-radius: 12px; background: #fff; box-shadow: 0 1px 3px rgba(22,22,26,0.05);
   cursor: pointer; transition: border-color 0.15s ease, box-shadow 0.15s ease; transform: none !important; outline: none !important;
 }
-form[name=form_6926340]:not(#_):not(#_) div#cid_95 .form-radio-item:hover { border-color: #c5c9d6; }
-form[name=form_6926340]:not(#_):not(#_) div#cid_95 .form-radio-item:has(> input:checked) {
+form[name=form_6926340]:not(#_):not(#_) div#cid_95 > .form-single-column > .form-radio-item:hover { border-color: #c5c9d6; }
+form[name=form_6926340]:not(#_):not(#_) div#cid_95 > .form-single-column > .form-radio-item:has(> input:checked) {
   border-color: var(--navy); box-shadow: 0 0 0 1px var(--navy);
 }
-form[name=form_6926340]:not(#_):not(#_) div#cid_95 .form-radio-item:has(> input:focus-visible) {
+form[name=form_6926340]:not(#_):not(#_) div#cid_95 > .form-single-column > .form-radio-item:has(> input:focus-visible) {
   box-shadow: 0 0 0 1px var(--navy), 0 0 0 4px rgba(27,42,92,0.15);
 }
 form[name=form_6926340]:not(#_):not(#_) .tier-body {
@@ -276,7 +276,7 @@ form[name=form_6926340]:not(#_):not(#_) .tier-dot {
   grid-column: 1; grid-row: 1; width: 20px; height: 20px; box-sizing: border-box;
   border: 1.5px solid #c9ccd6; border-radius: 50%; background: #fff; transition: border 0.15s ease;
 }
-form[name=form_6926340]:not(#_):not(#_) div#cid_95 .form-radio-item:has(> input:checked) .tier-dot { border: 6px solid var(--navy); }
+form[name=form_6926340]:not(#_):not(#_) div#cid_95 > .form-single-column > .form-radio-item:has(> input:checked) .tier-dot { border: 6px solid var(--navy); }
 
 form[name=form_6926340]:not(#_):not(#_) .tier-name {
   grid-column: 2; grid-row: 1; margin: 0; font-size: 18px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.25; color: var(--ink);
@@ -306,7 +306,7 @@ form[name=form_6926340]:not(#_):not(#_) li.tier-amount {
   display: none; grid-column: 1 / -1; grid-row: 2; width: 100%; max-width: none; margin: 22px 0 0; padding: 22px 0 0;
   border: 0; border-top: 1px solid #e8eaee; background: transparent; cursor: default;
 }
-form[name=form_6926340]:not(#_):not(#_) div#cid_95 .form-radio-item:has(> input:checked) li.tier-amount { display: block; }
+form[name=form_6926340]:not(#_):not(#_) div#cid_95 > .form-single-column > .form-radio-item:has(> input:checked) li.tier-amount { display: block; }
 form[name=form_6926340]:not(#_):not(#_) li.tier-amount *,
 form[name=form_6926340]:not(#_):not(#_) li.tier-amount .form-radio-item { cursor: default; }
 form[name=form_6926340]:not(#_):not(#_) li.tier-amount .form-label-left,
