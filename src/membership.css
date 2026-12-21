@@ -289,7 +289,7 @@ form[name=form_6926340]:not(#_):not(#_) div#cid_95 > .form-single-column > .form
 }
 /* last row picked: the shade runs down through the panel's bottom padding and follows its rounded corners */
 form[name=form_6926340]:not(#_):not(#_) div#cid_95 > .form-single-column > .form-radio-item:has(> input:checked):not(:has(~ .form-radio-item)) {
-  margin-bottom: -12px !important; padding-bottom: 12px !important; border-radius: 0 0 24px 24px;
+  margin-bottom: -12px !important; padding-bottom: 12px !important; border-radius: 0 0 24px 24px !important;
 }
 form[name=form_6926340]:not(#_):not(#_) .tier-body {
   display: grid; grid-template-columns: var(--tier-cols); column-gap: var(--tier-gap); align-items: center; padding: 26px 4px;
@@ -422,7 +422,7 @@ form[name=form_6926340]:not(#_):not(#_) .gift-switch {
   form[name=form_6926340]:not(#_):not(#_) li#id_110 .sec-head { text-align: center; }
   form[name=form_6926340]:not(#_):not(#_) li#id_110 h2.sec-title { margin: 0 auto; font-size: 32px; text-align: center; }
   form[name=form_6926340]:not(#_):not(#_) li#id_95 { padding-top: 28px; border-radius: 18px; }
-  form[name=form_6926340]:not(#_):not(#_) div#cid_95 > .form-single-column > .form-radio-item:has(> input:checked):not(:has(~ .form-radio-item)) { border-radius: 0 0 18px 18px; }
+  form[name=form_6926340]:not(#_):not(#_) div#cid_95 > .form-single-column > .form-radio-item:has(> input:checked):not(:has(~ .form-radio-item)) { border-radius: 0 0 18px 18px !important; }
   form[name=form_6926340]:not(#_):not(#_) .tier-kicker { margin-bottom: 14px; font-size: 14px; }
   form[name=form_6926340]:not(#_):not(#_) .tier-cols { display: none; }
   form[name=form_6926340]:not(#_):not(#_) .tier-body { grid-template-columns: 18px minmax(0, 1fr); column-gap: 14px; padding: 22px 0; }
