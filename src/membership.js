@@ -352,7 +352,7 @@
       if (inRange(c)) {
         var rt = recap.querySelector('.tier-recap-tier'); var ra = recap.querySelector('.tier-recap-amount');
         if (rt) rt.textContent = c.name;
-        if (ra) ra.innerHTML = '<b>' + money(c.amount) + '</b><small>/mo</small>';
+        if (ra) ra.innerHTML = '<b>' + money(c.amount) + '</b><small>/ mo</small>';
       }
     }
     window.__memberUpdate = update;
@@ -489,6 +489,13 @@
       tr.appendChild(td);
       ccHeader.parentNode.insertBefore(tr, ccHeader.nextSibling);
       lbl.style.display = 'none';
+    })();
+
+    /* 10c. "Payment method" label above the Credit Card / Cash options */
+    (function () {
+      var payBox = form.querySelector('#cid_81');
+      if (!payBox || payBox.querySelector('.pay-method-label')) return;
+      payBox.insertBefore(el('div', 'pay-method-label', 'Payment method'), payBox.firstChild);
     })();
 
     /* 11. Sub-labels -> placeholders */

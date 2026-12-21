@@ -434,3 +434,169 @@ form[name=form_6926340]:not(#_):not(#_) .gift-switch {
   form[name=form_6926340]:not(#_):not(#_) .gift-box { flex-direction: column; align-items: stretch; gap: 14px; }
   form[name=form_6926340]:not(#_):not(#_) .amount-go { width: 100%; }
 }
+
+/* ---------- Payment step ("Complete Your Membership") ---------- */
+/* form card on the left, membership summary on the right; brand colors and fonts as in the level rows */
+form[name=form_6926340]:not(#_):not(#_) .member-split { grid-template-columns: minmax(0, 1fr) 300px; gap: 32px; }
+form[name=form_6926340]:not(#_):not(#_) .member-aside { top: 24px; }
+form[name=form_6926340]:not(#_):not(#_) .member-split,
+form[name=form_6926340]:not(#_):not(#_) .member-split * { font-family: var(--body-font); }
+
+/* form card */
+form[name=form_6926340]:not(#_):not(#_) .custom-form-wrap {
+  padding: 0 0 36px; border: 1px solid var(--sandstone); border-radius: 24px; background: #fff; box-shadow: none;
+  font-weight: 600; color: var(--pacific);
+}
+form[name=form_6926340]:not(#_):not(#_) .custom-form-wrap > li { padding-left: 36px; padding-right: 36px; }
+form[name=form_6926340]:not(#_):not(#_) .custom-form-wrap > .member-info-wrap { margin-left: 36px; margin-right: 36px; }
+form[name=form_6926340]:not(#_):not(#_) .custom-form-wrap li.form-line:not(#id_2),
+form[name=form_6926340]:not(#_):not(#_) .custom-form-wrap li.form-line .form-input,
+form[name=form_6926340]:not(#_):not(#_) .custom-form-wrap li.form-line .form-input-wide { max-width: none; }
+
+/* top bar */
+form[name=form_6926340]:not(#_):not(#_) li#cid_97 { margin: 0 0 36px; padding: 0; }
+form[name=form_6926340]:not(#_):not(#_) h1#header_97,
+form[name=form_6926340]:not(#_):not(#_) h2#header_114 {
+  padding: 20px 36px; border-radius: 23px 23px 0 0; border-bottom: 1px solid var(--sandstone); background: var(--pearl);
+  font-size: 12px; font-weight: 800; letter-spacing: 0.18em; line-height: 1.3; text-transform: uppercase; color: var(--pacific);
+}
+form[name=form_6926340]:not(#_):not(#_) .custom-form-wrap .member-info-wrap h2#header_114 { border-radius: 7px 7px 0 0; padding: 16px 22px; }
+
+/* section headings */
+form[name=form_6926340]:not(#_):not(#_) .custom-form-wrap h2.form-header:not(#header_114) {
+  margin: 0 0 22px; font-family: var(--head-font); font-size: 34px; font-weight: 400; letter-spacing: 0; line-height: 1.15; color: var(--golden);
+}
+form[name=form_6926340]:not(#_):not(#_) .custom-form-wrap .member-info-wrap h2.form-header:not(#header_114) { font-size: 24px; margin-bottom: 14px; }
+
+/* field labels */
+form[name=form_6926340]:not(#_):not(#_) .custom-form-wrap .form-label-left label,
+form[name=form_6926340]:not(#_):not(#_) .custom-form-wrap .form-label-top label,
+form[name=form_6926340]:not(#_):not(#_) div#cid_81 th,
+form[name=form_6926340]:not(#_):not(#_) .pay-method-label {
+  font-size: 13px; font-weight: 700; letter-spacing: 0; text-transform: none; color: var(--pacific);
+}
+form[name=form_6926340]:not(#_):not(#_) .custom-form-wrap .form-required { color: var(--golden); }
+form[name=form_6926340]:not(#_):not(#_) .pay-method-label { display: block; margin: 0 0 10px; }
+
+/* text inputs, selects, textarea */
+form[name=form_6926340]:not(#_):not(#_) .custom-form-wrap input.form-textbox,
+form[name=form_6926340]:not(#_):not(#_) .custom-form-wrap input[type=text],
+form[name=form_6926340]:not(#_):not(#_) .custom-form-wrap input[type=email],
+form[name=form_6926340]:not(#_):not(#_) .custom-form-wrap input[type=tel],
+form[name=form_6926340]:not(#_):not(#_) .custom-form-wrap input[type=number],
+form[name=form_6926340]:not(#_):not(#_) .custom-form-wrap select,
+form[name=form_6926340]:not(#_):not(#_) .custom-form-wrap textarea {
+  height: auto !important; min-height: 48px; padding: 13px 14px !important;
+  border: 1px solid var(--sandstone) !important; border-radius: 8px !important; background-color: #fff !important; box-shadow: none !important;
+  font-size: 15px; font-weight: 600; line-height: 1.35; color: var(--pacific) !important; outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+form[name=form_6926340]:not(#_):not(#_) .custom-form-wrap input::placeholder,
+form[name=form_6926340]:not(#_):not(#_) .custom-form-wrap textarea::placeholder { color: rgb(26 35 54 / 0.45); opacity: 1; }
+form[name=form_6926340]:not(#_):not(#_) .custom-form-wrap input.form-textbox:focus,
+form[name=form_6926340]:not(#_):not(#_) .custom-form-wrap input[type=text]:focus,
+form[name=form_6926340]:not(#_):not(#_) .custom-form-wrap input[type=email]:focus,
+form[name=form_6926340]:not(#_):not(#_) .custom-form-wrap input[type=tel]:focus,
+form[name=form_6926340]:not(#_):not(#_) .custom-form-wrap input[type=number]:focus,
+form[name=form_6926340]:not(#_):not(#_) .custom-form-wrap select:focus,
+form[name=form_6926340]:not(#_):not(#_) .custom-form-wrap textarea:focus {
+  border-color: var(--golden) !important; box-shadow: 0 0 0 3px rgb(193 146 76 / 0.18) !important;
+}
+
+/* total */
+form[name=form_6926340]:not(#_):not(#_) .custom-form-wrap > li#id_106 {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  margin: 8px 36px 24px; padding: 20px 0; border-top: 1px solid var(--sandstone); border-bottom: 1px solid var(--sandstone);
+}
+form[name=form_6926340]:not(#_):not(#_) li#id_106 div#label_106 { width: auto; margin: 0; padding: 0; }
+form[name=form_6926340]:not(#_):not(#_) li#id_106 div#label_106 label { font-size: 13px; font-weight: 700; color: var(--pacific); }
+form[name=form_6926340]:not(#_):not(#_) li#id_106 div#cid_106 { width: auto; margin: 0; }
+form[name=form_6926340]:not(#_):not(#_) li#id_106 div#total_amount {
+  font-family: var(--num-font); font-size: 32px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.1; color: var(--pacific);
+}
+
+/* payment method tiles */
+form[name=form_6926340]:not(#_):not(#_) div#cid_81 .form-payment-methods { gap: 10px !important; }
+form[name=form_6926340]:not(#_):not(#_) div#cid_81 .form-payment-methods .form-radio-item {
+  display: flex !important; align-items: center; gap: 12px !important; min-height: 50px; margin: 0 0 10px !important; padding: 0 16px !important;
+  border: 1px solid var(--sandstone) !important; border-radius: 8px !important; background: #fff !important; box-shadow: none !important;
+  font-weight: 600; color: var(--pacific); cursor: pointer;
+}
+form[name=form_6926340]:not(#_):not(#_) div#cid_81 .form-payment-methods .form-radio-item:has(input:checked) {
+  border: 2px solid var(--golden) !important; padding: 0 15px !important; font-weight: 700;
+}
+form[name=form_6926340]:not(#_):not(#_) div#cid_81 .form-payment-methods .form-radio-item label {
+  margin: 0; padding: 0; font-size: 15px; font-weight: inherit; color: var(--pacific); cursor: pointer;
+}
+
+/* radio circles (payment method) */
+form[name=form_6926340]:not(#_):not(#_) div#cid_81 input[type=radio] {
+  -webkit-appearance: none; appearance: none; flex: 0 0 auto; width: 18px !important; height: 18px !important; min-width: 18px; margin: 0 !important;
+  border: 1.5px solid var(--sandstone) !important; border-radius: 50% !important; background: #fff !important; box-shadow: none !important; cursor: pointer;
+}
+form[name=form_6926340]:not(#_):not(#_) div#cid_81 input[type=radio]::before,
+form[name=form_6926340]:not(#_):not(#_) div#cid_81 input[type=radio]::after { content: none !important; display: none !important; }
+form[name=form_6926340]:not(#_):not(#_) div#cid_81 input[type=radio]:checked {
+  border-color: var(--golden) !important; background: radial-gradient(circle, var(--golden) 0 4px, #fff 4.5px) !important;
+}
+
+/* help text under the payment options */
+form[name=form_6926340]:not(#_):not(#_) .pay-label-text,
+form[name=form_6926340]:not(#_):not(#_) .pay-label-text label,
+form[name=form_6926340]:not(#_):not(#_) div#cid_81 .form-sub-label { font-size: 13px; font-weight: 600; line-height: 1.5; color: var(--soft-ink); }
+
+/* "Add your details (optional)" */
+form[name=form_6926340]:not(#_):not(#_) li#id_112 .form-checkbox-item {
+  display: flex !important; align-items: flex-start; gap: 12px !important; width: 100%; margin: 0 !important; padding: 16px !important;
+  border: 1px solid var(--sandstone) !important; border-radius: 8px !important; background: var(--pearl) !important; box-shadow: none !important;
+}
+form[name=form_6926340]:not(#_):not(#_) li#id_112 .form-checkbox-item label { font-size: 15px; font-weight: 700; color: var(--pacific); }
+form[name=form_6926340]:not(#_):not(#_) li#id_112 .form-checkbox-item label em { margin-top: 2px; font-size: 13px; font-weight: 600; color: var(--soft-ink); }
+form[name=form_6926340]:not(#_):not(#_) .custom-form-wrap input[type=checkbox] {
+  -webkit-appearance: none; appearance: none; flex: 0 0 auto; width: 18px !important; height: 18px !important; min-width: 18px; margin: 2px 0 0 !important;
+  border: 1.5px solid var(--sandstone) !important; border-radius: 4px !important; background: #fff !important; box-shadow: none !important; cursor: pointer;
+}
+form[name=form_6926340]:not(#_):not(#_) .custom-form-wrap input[type=checkbox]::before,
+form[name=form_6926340]:not(#_):not(#_) .custom-form-wrap input[type=checkbox]::after { content: none !important; display: none !important; }
+form[name=form_6926340]:not(#_):not(#_) .custom-form-wrap input[type=checkbox]:checked {
+  border-color: var(--golden) !important;
+  background: var(--golden) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") center / 12px no-repeat !important;
+}
+
+/* member-info box (when "Add your details" is ticked) */
+form[name=form_6926340]:not(#_):not(#_) .custom-form-wrap .member-info-wrap { border: 1px solid var(--sandstone); border-radius: 8px; }
+
+/* submit */
+form[name=form_6926340]:not(#_):not(#_) .custom-form-wrap .form-submit-button {
+  width: 100%; max-width: 280px; min-width: 0; min-height: 52px; padding: 0 24px;
+  border: 0; border-radius: 6px; background: var(--lilac); color: #fff;
+  font-size: 14px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; transition: background 0.15s ease;
+}
+form[name=form_6926340]:not(#_):not(#_) .custom-form-wrap .form-submit-button:hover { background: var(--pacific); }
+
+/* summary card */
+form[name=form_6926340]:not(#_):not(#_) .tier-recap {
+  padding: 28px; border: 0; border-radius: 24px; background: var(--pearl); box-shadow: none; color: var(--pacific);
+}
+form[name=form_6926340]:not(#_):not(#_) .tier-recap-cap { font-size: 11px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: var(--pacific); opacity: 1; }
+form[name=form_6926340]:not(#_):not(#_) .member-split .tier-recap-tier { margin-top: 10px; font-family: var(--head-font); font-size: 28px; font-weight: 400; line-height: 1.15; color: var(--pacific); }
+form[name=form_6926340]:not(#_):not(#_) .tier-recap-amount { margin-top: 8px; }
+form[name=form_6926340]:not(#_):not(#_) .member-split .tier-recap-amount b { font-family: var(--num-font); font-size: 36px; font-weight: 500; letter-spacing: -0.02em; color: var(--pacific); }
+form[name=form_6926340]:not(#_):not(#_) .tier-recap-amount small { font-size: 14px; font-weight: 600; color: var(--soft-ink); }
+form[name=form_6926340]:not(#_):not(#_) .tier-recap-note { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--sandstone); font-size: 14px; font-weight: 600; line-height: 1.5; color: var(--pacific); }
+form[name=form_6926340]:not(#_):not(#_) .tier-recap-edit { margin-top: 16px; font-size: 14px; font-weight: 700; color: var(--lilac); }
+form[name=form_6926340]:not(#_):not(#_) .tier-recap-edit:hover { color: var(--lilac); text-decoration: underline; text-underline-offset: 3px; }
+
+@media only screen and (max-width: 860px) {
+  form[name=form_6926340]:not(#_):not(#_) .member-split { display: flex; flex-direction: column; gap: 22px; }
+  form[name=form_6926340]:not(#_):not(#_) .member-aside { order: -1; position: static; }
+}
+@media only screen and (max-width: 760px) {
+  form[name=form_6926340]:not(#_):not(#_) .custom-form-wrap > li { padding-left: 20px; padding-right: 20px; }
+  form[name=form_6926340]:not(#_):not(#_) .custom-form-wrap > .member-info-wrap { margin-left: 20px; margin-right: 20px; }
+  form[name=form_6926340]:not(#_):not(#_) h1#header_97 { padding: 18px 20px; }
+  form[name=form_6926340]:not(#_):not(#_) li#cid_97 { margin-bottom: 26px; }
+  form[name=form_6926340]:not(#_):not(#_) .custom-form-wrap > li#id_106 { margin-left: 20px; margin-right: 20px; }
+  form[name=form_6926340]:not(#_):not(#_) .custom-form-wrap h2.form-header:not(#header_114) { font-size: 28px; }
+  form[name=form_6926340]:not(#_):not(#_) .tier-recap { padding: 22px; }
+}
