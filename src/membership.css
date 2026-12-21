@@ -542,6 +542,9 @@ form[name=form_6926340]:not(#_):not(#_) div#cid_81 input[type=radio]:checked {
   border-color: var(--golden) !important; background: radial-gradient(circle, var(--golden) 0 4px, #fff 4.5px) !important;
 }
 
+/* card details box */
+form[name=form_6926340]:not(#_):not(#_) div#cid_81 > table > tbody > tr > td > table { border-color: var(--sandstone) !important; border-radius: 8px !important; background: #fff; }
+
 /* help text under the payment options */
 form[name=form_6926340]:not(#_):not(#_) .pay-label-text,
 form[name=form_6926340]:not(#_):not(#_) .pay-label-text label,
