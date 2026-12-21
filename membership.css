@@ -607,3 +607,42 @@ form[name=form_6926340]:not(#_):not(#_) .tier-recap-edit:hover { color: var(--li
   form[name=form_6926340]:not(#_):not(#_) .custom-form-wrap h2.form-header:not(#header_114) { font-size: 28px; }
   form[name=form_6926340]:not(#_):not(#_) .tier-recap { padding: 22px; }
 }
+
+/* ---------- Our Members (field 111 + names marquee) ---------- */
+form[name=form_6926340]:not(#_):not(#_) .members-section { margin: 0; padding: 72px 0 80px; background: #fff; text-align: center; }
+form[name=form_6926340]:not(#_):not(#_) .members-section .sec-head { margin: 0 auto; text-align: center; }
+form[name=form_6926340]:not(#_):not(#_) .members-section .eyebrow {
+  margin: 0; font-family: var(--body-font); font-size: 13px; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--pacific); opacity: 1;
+}
+form[name=form_6926340]:not(#_):not(#_) .members-section .eyebrow::before,
+form[name=form_6926340]:not(#_):not(#_) .members-section .eyebrow::after { content: none; display: none; }
+form[name=form_6926340]:not(#_):not(#_) .members-section h2.sec-title {
+  max-width: 24ch; margin: 16px auto 14px; font-family: var(--head-font); font-size: clamp(32px, 4.4vw, 52px); font-weight: 400;
+  letter-spacing: 0; line-height: 1.08; text-wrap: balance; color: var(--golden);
+}
+form[name=form_6926340]:not(#_):not(#_) .members-section p.sec-lede { margin: 0 auto; font-family: var(--body-font); font-size: 16px; font-weight: 600; color: var(--soft-ink); }
+form[name=form_6926340]:not(#_):not(#_) .members-section .member-marquee {
+  margin: 44px 0 0; padding: 22px 0; border-top: 1px solid var(--sandstone); border-bottom: 1px solid var(--sandstone);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+form[name=form_6926340]:not(#_):not(#_) .members-section .member-lane { margin: 0; padding: 0; -webkit-mask-image: none; mask-image: none; }
+form[name=form_6926340]:not(#_):not(#_) .members-section .member-lane + .member-lane { margin-top: 6px; }
+form[name=form_6926340]:not(#_):not(#_) .members-section .member-track { align-items: center; animation-duration: 60s; }
+form[name=form_6926340]:not(#_):not(#_) .members-section .member-lane-alt .member-track { animation-duration: 60s; animation-direction: reverse; }
+form[name=form_6926340]:not(#_):not(#_) .members-section .member-marquee:hover .member-track { animation-play-state: paused; }
+form[name=form_6926340]:not(#_):not(#_) .members-section .member-name {
+  display: inline-flex; align-items: center; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none;
+  font-family: var(--head-font); font-size: 24px; font-weight: 400; line-height: 1.3; white-space: nowrap; color: var(--pacific);
+}
+form[name=form_6926340]:not(#_):not(#_) .members-section .member-name::after {
+  content: ''; flex: 0 0 auto; width: 6px; height: 6px; margin: 0 28px; background: var(--golden); transform: rotate(45deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  form[name=form_6926340]:not(#_):not(#_) .members-section .member-track { animation: none; }
+}
+@media only screen and (max-width: 760px) {
+  form[name=form_6926340]:not(#_):not(#_) .members-section { padding: 56px 0 64px; }
+  form[name=form_6926340]:not(#_):not(#_) .members-section .member-name { font-size: 20px; }
+  form[name=form_6926340]:not(#_):not(#_) .members-section .member-name::after { margin: 0 20px; }
+}
