@@ -236,7 +236,7 @@
         var box = el('div', 'gift-box');
         box.innerHTML =
           '<div class="gift-text">' +
-          '<div class="gift-line">First gift today, then monthly. Cancel anytime by emailing us.</div></div>' +
+          '<div class="gift-line"></div></div>' +
           '<span class="amount-go" role="button" tabindex="0">Continue</span>';
         wrap.appendChild(box);
         var warn = el('div', 'gift-warn');
@@ -330,6 +330,7 @@
         box.style.display = ok ? '' : 'none';
         var msg = '';
         if (ok) {
+          box.querySelector('.gift-line').textContent = money(c.amount) + ' billed today, then monthly. Cancel anytime by emailing us.';
           box.querySelector('.amount-go').textContent = 'Continue';
         } else if (isCur && c.amount) {
           /* a too-low custom amount only shows once they leave the field */
