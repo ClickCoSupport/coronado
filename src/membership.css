@@ -400,7 +400,9 @@ form[name=form_6926340]:not(#_):not(#_) .gift-switch {
   form[name=form_6926340]:not(#_):not(#_) li.tier-amount { grid-column: 1 / -1; grid-row: 4; margin-top: 16px; padding-top: 16px; }
   form[name=form_6926340]:not(#_):not(#_) li.tier-amount .form-multiple-column { flex-flow: row wrap !important; }
   form[name=form_6926340]:not(#_):not(#_) li.tier-amount .form-multiple-column > .form-radio-item {
-    flex: 1 1 33% !important; border-bottom: 1px solid var(--seg-line) !important;
+    flex: 1 1 0 !important; border-bottom: 1px solid var(--seg-line) !important;
+  }
+  form[name=form_6926340]:not(#_):not(#_) li.tier-amount .form-radio-item label { padding: 0 4px !important; font-size: 14px;
   }
   form[name=form_6926340]:not(#_):not(#_) li.tier-amount .form-radio-item.seg-other { flex: 1 1 100% !important; border-left: 0 !important; border-bottom: 0 !important; }
   form[name=form_6926340]:not(#_):not(#_) .gift-box { flex-direction: column; align-items: stretch; }
