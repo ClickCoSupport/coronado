@@ -303,7 +303,7 @@
         var isCur = cfg && cfg.amounts === cid;
         var ok = isCur && inRange(c);
         box.style.display = ok ? '' : 'none';
-        warn.innerHTML = ''; warn.style.display = 'none';
+        var msg = '';
         if (ok) {
           box.querySelector('.gift-amt').innerHTML = '<b>' + money(c.amount) + '</b><small> / mo</small>';
           box.querySelector('.gift-line').textContent = c.name + '. First gift today, then monthly. Cancel anytime by emailing us.';
@@ -315,14 +315,15 @@
           var fit = tierFor(c.amount);
           if (fit && c.amount > cfg.hi || fit && touched) {
             var short = String(fit.value).replace(/\s*member\s*$/i, '');
-            warn.innerHTML = money(c.amount) + ' is in the ' + short + ' range. ' +
+            msg = money(c.amount) + ' is in the ' + short + ' range. ' +
               '<span class="gift-switch" role="button" tabindex="0" data-tier="' + fit.id + '" data-amount="' + c.amount + '">Switch to ' + fit.value + '</span>';
-            warn.style.display = '';
           } else if (!fit && touched) {
-            warn.textContent = 'The minimum for ' + c.name + ' is ' + money(cfg.lo) + '/mo.';
-            warn.style.display = '';
+            msg = 'The minimum for ' + c.name + ' is ' + money(cfg.lo) + '/mo.';
           }
         }
+        /* only touch the DOM when the text changes, so a click on the link isn't lost to a re-render on blur */
+        if (warn.innerHTML !== msg) warn.innerHTML = msg;
+        warn.style.display = msg ? '' : 'none';
       }
       if (inRange(c)) {
         var rt = recap.querySelector('.tier-recap-tier'); var ra = recap.querySelector('.tier-recap-amount');
