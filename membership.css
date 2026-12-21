@@ -219,24 +219,39 @@ form[name=form_6926340]:not(#_):not(#_) li#id_74 { margin-top: 0; }
 }
 
 /* ---------- Level rows (Chai / Gold / Platinum / Founder) ---------- */
+/* Brand: Pacific #1a2336 · Golden #c1924c · Lilac #5f7ea8 · Horizon #86a4be · Sandstone #dcd0bc · Pearl #fbf4e9
+   Fonts (Adobe kit fhc4piu): Alverata for headlines, Serenity for body and amounts */
 form[name=form_6926340]:not(#_):not(#_) {
-  --tier-cols: 20px minmax(150px, 250px) minmax(190px, 290px) minmax(0, 1fr);
-  --tier-gap: 26px;
-  --row-line: #e6e6e6;
-  --tile-line: #dcdcdc;
+  --pacific: #1a2336;
+  --golden: #c1924c;
+  --lilac: #5f7ea8;
+  --horizon: #86a4be;
+  --sandstone: #dcd0bc;
+  --pearl: #fbf4e9;
+  --pick-shade: #f6ebdb;
+  --soft-ink: rgb(26 35 54 / 0.6);
+  --head-font: 'alverata', Georgia, serif;
+  --body-font: 'serenity', sans-serif;
+  --panel-x: 32px;
+  --tier-cols: 20px minmax(150px, 225px) minmax(190px, 262px) minmax(0, 1fr);
+  --tier-gap: 18px;
 }
 
-/* header (110): one big left-aligned title, no eyebrow or lede */
-form[name=form_6926340]:not(#_):not(#_) li#id_110 .sec-head { display: block; margin: 0 0 34px; text-align: left; }
+/* header (110): title on white, Alverata, Golden, no eyebrow or lede */
+form[name=form_6926340]:not(#_):not(#_) li#id_110 .sec-head { display: block; margin: 0 0 30px; text-align: left; }
 form[name=form_6926340]:not(#_):not(#_) li#id_110 .sec-head .eyebrow,
 form[name=form_6926340]:not(#_):not(#_) li#id_110 p.sec-lede { display: none; }
 form[name=form_6926340]:not(#_):not(#_) li#id_110 h2.sec-title {
-  max-width: 760px; margin: 0; font-size: 46px; font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; text-align: left;
+  max-width: 720px; margin: 0; font-family: var(--head-font); font-size: 66px; font-weight: 400; line-height: 1.06;
+  letter-spacing: -0.01em; color: var(--golden); text-align: left;
 }
 
+/* the Pearl panel: kicker + column headers + rows */
 form[name=form_6926340]:not(#_):not(#_) li#id_95 {
-  display: block; width: 100%; max-width: none; margin: 0; padding: 0; border: 0; background: transparent;
+  display: block; width: 100%; max-width: none; margin: 0; padding: 36px var(--panel-x) 12px;
+  border: 0; border-radius: 24px; background: var(--pearl); font-family: var(--body-font); color: var(--pacific);
 }
+form[name=form_6926340]:not(#_):not(#_) li#id_95 * { font-family: inherit; }
 form[name=form_6926340]:not(#_):not(#_) div#label_95,
 form[name=form_6926340]:not(#_):not(#_) div#cid_95 > .form-single-column > .form-radio-item > label { display: none !important; }
 form[name=form_6926340]:not(#_):not(#_) div#cid_95 { display: block; float: none; width: 100%; margin: 0; }
@@ -248,64 +263,74 @@ form[name=form_6926340]:not(#_):not(#_) div#cid_95 input[type=radio] {
   position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; outline: none !important;
 }
 
-/* column headers with a dark rule under them */
+form[name=form_6926340]:not(#_):not(#_) .tier-kicker {
+  margin: 0 0 30px; font-size: 16px; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; color: var(--pacific); text-align: left;
+}
 form[name=form_6926340]:not(#_):not(#_) .tier-cols {
-  display: grid; grid-template-columns: var(--tier-cols); column-gap: var(--tier-gap); padding: 0 6px 12px;
-  border-bottom: 1.5px solid var(--ink); font-size: 12.5px; font-weight: 600; color: var(--ink);
+  display: grid; grid-template-columns: var(--tier-cols); column-gap: var(--tier-gap); padding: 0 4px 12px;
+  border-bottom: 1.5px solid var(--golden); font-size: 11px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--pacific);
 }
 form[name=form_6926340]:not(#_):not(#_) .tier-cols span:first-child { grid-column: 2; }
 
-/* each level: an open row on a thin divider */
+/* rows on Sandstone lines; none after the last, none around the picked row */
 form[name=form_6926340]:not(#_):not(#_) div#cid_95 > .form-single-column > .form-radio-item {
-  display: block !important; width: 100%; height: auto !important; margin: 0 !important; padding: 0 !important;
-  border: 0 !important; border-bottom: 1px solid var(--row-line) !important; border-radius: 0 !important;
+  display: block !important; width: auto; height: auto !important; margin: 0 !important; padding: 0 !important;
+  border: 0 !important; border-bottom: 1px solid var(--sandstone) !important; border-radius: 0 !important;
   background: transparent !important; box-shadow: none !important; transform: none !important; outline: none !important; cursor: pointer;
 }
-form[name=form_6926340]:not(#_):not(#_) .tier-body {
-  display: grid; grid-template-columns: var(--tier-cols); column-gap: var(--tier-gap); align-items: center; padding: 34px 6px;
+form[name=form_6926340]:not(#_):not(#_) div#cid_95 > .form-single-column > .form-radio-item:not(:has(~ .form-radio-item)),
+form[name=form_6926340]:not(#_):not(#_) div#cid_95 > .form-single-column > .form-radio-item:has(+ .form-radio-item > input:checked),
+form[name=form_6926340]:not(#_):not(#_) div#cid_95 > .form-single-column > .form-radio-item:has(+ .clearfix + .form-radio-item > input:checked) {
+  border-bottom-color: transparent !important;
 }
+/* picked row: light gold shade edge to edge across the panel, square corners */
+form[name=form_6926340]:not(#_):not(#_) div#cid_95 > .form-single-column > .form-radio-item:has(> input:checked) {
+  margin: 0 calc(-1 * var(--panel-x)) !important; padding: 0 var(--panel-x) !important;
+  background: var(--pick-shade) !important; border-bottom-color: transparent !important;
+}
+form[name=form_6926340]:not(#_):not(#_) .tier-body {
+  display: grid; grid-template-columns: var(--tier-cols); column-gap: var(--tier-gap); align-items: center; padding: 26px 4px;
+}
+form[name=form_6926340]:not(#_):not(#_) div#cid_95 > .form-single-column > .form-radio-item:has(> input:checked) .tier-body { padding-bottom: 26px; }
 form[name=form_6926340]:not(#_):not(#_) .tier-head { display: contents; }
 
-/* radio circle */
+/* radio circle: Golden when hovered or picked */
 form[name=form_6926340]:not(#_):not(#_) .tier-dot {
-  grid-column: 1; grid-row: 1; width: 20px; height: 20px; box-sizing: border-box;
-  border: 1.5px solid #cfcfd4; border-radius: 50%; background: #fff; transition: border 0.15s ease;
+  grid-column: 1; grid-row: 1; width: 18px; height: 18px; box-sizing: border-box;
+  border: 1.5px solid var(--sandstone); border-radius: 50%; background: #fff; transition: border 0.15s ease;
 }
-form[name=form_6926340]:not(#_):not(#_) div#cid_95 > .form-single-column > .form-radio-item:hover .tier-dot { border-color: #9da3b8; }
-form[name=form_6926340]:not(#_):not(#_) div#cid_95 > .form-single-column > .form-radio-item:has(> input:checked) .tier-dot { border: 6px solid var(--navy); }
-form[name=form_6926340]:not(#_):not(#_) div#cid_95 > .form-single-column > .form-radio-item:has(> input:focus-visible) .tier-dot { box-shadow: 0 0 0 4px rgba(27,42,92,0.15); }
+form[name=form_6926340]:not(#_):not(#_) div#cid_95 > .form-single-column > .form-radio-item:hover .tier-dot { border-color: var(--golden); }
+form[name=form_6926340]:not(#_):not(#_) div#cid_95 > .form-single-column > .form-radio-item:has(> input:checked) .tier-dot { border: 5px solid var(--golden); }
+form[name=form_6926340]:not(#_):not(#_) div#cid_95 > .form-single-column > .form-radio-item:has(> input:focus-visible) .tier-dot { box-shadow: 0 0 0 4px rgb(193 146 76 / 0.25); }
 
-form[name=form_6926340]:not(#_):not(#_) .tier-name {
-  grid-column: 2; grid-row: 1; margin: 0; font-size: 25px; font-weight: 500; letter-spacing: -0.01em; line-height: 1.2; color: var(--ink);
-  transition: color 0.15s ease;
+form[name=form_6926340]:not(#_):not(#_) li#id_95 .tier-name {
+  grid-column: 2; grid-row: 1; margin: 0; font-family: var(--head-font); font-size: 26px; font-weight: 400; line-height: 1.2; color: var(--pacific);
 }
-form[name=form_6926340]:not(#_):not(#_) div#cid_95 > .form-single-column > .form-radio-item:has(> input:checked) .tier-name { color: var(--navy); }
+form[name=form_6926340]:not(#_):not(#_) div#cid_95 > .form-single-column > .form-radio-item:has(> input:checked) .tier-name { font-weight: 700; }
 
 form[name=form_6926340]:not(#_):not(#_) .tier-price { grid-column: 3; grid-row: 1; display: flex; flex-wrap: wrap; align-items: baseline; margin: 0; }
 form[name=form_6926340]:not(#_):not(#_) .tier-price .cur,
 form[name=form_6926340]:not(#_):not(#_) .tier-price b,
 form[name=form_6926340]:not(#_):not(#_) .tier-price .tier-plus {
-  margin: 0; font-size: 36px; font-weight: 300; letter-spacing: -0.02em; line-height: 1.1; color: var(--ink);
+  margin: 0; font-size: 30px; font-weight: 500; letter-spacing: -0.01em; line-height: 1.1; color: var(--pacific);
 }
-form[name=form_6926340]:not(#_):not(#_) .tier-price .tier-to { margin-left: 8px; font-size: 15px; font-weight: 400; color: var(--muted); }
-form[name=form_6926340]:not(#_):not(#_) .tier-price .per { margin-left: 4px; font-size: 15px; font-weight: 400; color: var(--muted); }
+form[name=form_6926340]:not(#_):not(#_) .tier-price .tier-to { margin-left: 6px; font-size: 13px; font-weight: 500; color: var(--lilac); }
+form[name=form_6926340]:not(#_):not(#_) .tier-price .per { margin-left: 3px; font-size: 13px; font-weight: 500; color: var(--lilac); }
 form[name=form_6926340]:not(#_):not(#_) .tier-price .per i { padding: 0 3px 0 0; font-style: normal; }
 
-/* what's included: a short ✓ list, "Everything in X, plus" above */
+/* what's included */
 form[name=form_6926340]:not(#_):not(#_) .tier-perks {
   grid-column: 4; grid-row: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; margin: 0; padding: 0; border: 0;
 }
-form[name=form_6926340]:not(#_):not(#_) .tier-perks-lead { margin: 0 0 2px; font-size: 12.5px; line-height: 1.4; color: #8b8b92; }
-form[name=form_6926340]:not(#_):not(#_) .tier-perk { display: inline-flex; align-items: baseline; gap: 8px; font-size: 15px; line-height: 1.45; color: var(--ink); }
+form[name=form_6926340]:not(#_):not(#_) .tier-perks-lead { margin: 0 0 1px; font-size: 11.5px; line-height: 1.4; color: var(--soft-ink); }
+form[name=form_6926340]:not(#_):not(#_) .tier-perk { display: inline-flex; align-items: baseline; gap: 6px; font-size: 13.5px; line-height: 1.45; color: var(--pacific); }
 form[name=form_6926340]:not(#_):not(#_) .tier-perk-tick { display: inline-flex; width: auto; height: auto; margin: 0; background: none; border-radius: 0; align-self: center; }
-form[name=form_6926340]:not(#_):not(#_) .tier-perk-tick svg { width: 13px; height: 13px; stroke: var(--ink); }
-form[name=form_6926340]:not(#_):not(#_) .tier-perk-tbd { font-style: italic; color: var(--muted); }
+form[name=form_6926340]:not(#_):not(#_) .tier-perk-tick svg { width: 12px; height: 12px; stroke: var(--golden); }
+form[name=form_6926340]:not(#_):not(#_) .tier-perk-tbd { font-style: italic; color: var(--soft-ink); }
 
-form[name=form_6926340]:not(#_):not(#_) .tier-billing { margin: 16px 0 0; padding: 0 6px; font-size: 13px; color: var(--muted); }
-
-/* ---------- Open row: amount picker, from the Monthly gift column on ---------- */
+/* ---------- Picked row: amount picker, from the Monthly gift column on ---------- */
 form[name=form_6926340]:not(#_):not(#_) li.tier-amount {
-  display: none; grid-column: 3 / -1; grid-row: 2; width: 100%; max-width: none; margin: 30px 0 0; padding: 0;
+  display: none; grid-column: 3 / -1; grid-row: 2; width: 100%; max-width: none; margin: 26px 0 0; padding: 0;
   border: 0; background: transparent; cursor: default;
 }
 form[name=form_6926340]:not(#_):not(#_) div#cid_95 > .form-single-column > .form-radio-item:has(> input:checked) li.tier-amount { display: block; }
@@ -316,105 +341,96 @@ form[name=form_6926340] div#label_102, form[name=form_6926340] div#label_103, fo
 form[name=form_6926340]:not(#_):not(#_) li.tier-amount .form-input { display: block; float: none; width: 100%; max-width: none; margin: 0; }
 form[name=form_6926340]:not(#_):not(#_) li.tier-amount .clearfix,
 form[name=form_6926340]:not(#_):not(#_) li.tier-amount br { display: none !important; }
-form[name=form_6926340]:not(#_):not(#_) .amount-head { margin: 0 0 12px; font-size: 14px; font-weight: 500; color: #55555c; }
+form[name=form_6926340]:not(#_):not(#_) .amount-head { margin: 0 0 10px; font-size: 14px; font-weight: 600; text-transform: none; letter-spacing: 0; color: var(--lilac); }
 
 /* tiles */
 form[name=form_6926340]:not(#_):not(#_) li.tier-amount .form-multiple-column {
-  display: flex !important; flex-flow: row nowrap !important; gap: 12px !important; grid-template-columns: none !important;
-  width: 100%; padding: 6px 6px 0 0; border: 0; background: transparent; overflow: visible;
+  display: flex !important; flex-flow: row nowrap !important; gap: 8px !important; grid-template-columns: none !important;
+  width: 100%; padding: 0; border: 0; background: transparent; overflow: visible;
 }
 form[name=form_6926340]:not(#_):not(#_) li.tier-amount .form-multiple-column > .form-radio-item {
   position: relative; display: flex !important; align-items: center; justify-content: center;
   flex: 1 1 0 !important; width: auto !important; min-width: 0 !important; max-width: none !important;
-  height: 72px !important; min-height: 72px !important; margin: 0 !important; padding: 0 !important; gap: 0 !important;
-  border: 1px solid var(--tile-line) !important; border-radius: 10px !important;
+  height: 58px !important; min-height: 58px !important; margin: 0 !important; padding: 0 !important; gap: 0 !important;
+  border: 1px solid var(--sandstone) !important; border-radius: 8px !important;
   background: #fff !important; box-shadow: none !important; transform: none !important; cursor: pointer;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  transition: border-color 0.15s ease;
 }
 form[name=form_6926340]:not(#_):not(#_) li.tier-amount .form-multiple-column > .form-radio-item * { cursor: pointer; }
 form[name=form_6926340]:not(#_):not(#_) li.tier-amount input[type=radio] { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
 form[name=form_6926340]:not(#_):not(#_) li.tier-amount .form-radio-item label {
   display: flex !important; align-items: center; justify-content: center; width: 100%; height: 100% !important; margin: 0; padding: 0 8px !important;
-  font-size: 20px; font-weight: 400; letter-spacing: -0.01em; text-transform: none; color: var(--ink);
+  font-size: 20px; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--pacific);
 }
 form[name=form_6926340]:not(#_):not(#_) li.tier-amount .form-radio-item label span { font-size: inherit; font-weight: inherit; color: inherit; }
-form[name=form_6926340]:not(#_):not(#_) li.tier-amount .form-multiple-column > .form-radio-item:hover { border-color: #a9aec0 !important; }
-
-/* picked tile: navy border, shadow, check badge */
+form[name=form_6926340]:not(#_):not(#_) li.tier-amount .form-multiple-column > .form-radio-item:hover { border-color: var(--golden) !important; }
+/* picked tile: 2px Golden border, bold number, no badge */
 form[name=form_6926340]:not(#_):not(#_) li.tier-amount .form-multiple-column > .form-radio-item:not(.seg-other):has(input:checked),
 form[name=form_6926340]:not(#_):not(#_) li.tier-amount .form-multiple-column > .form-radio-item.seg-other.is-custom {
-  border: 2px solid var(--navy) !important; box-shadow: 0 6px 16px rgba(27,42,92,0.14) !important;
+  border: 2px solid var(--golden) !important;
 }
-form[name=form_6926340]:not(#_):not(#_) li.tier-amount .form-radio-item:not(.seg-other):has(input:checked) label { font-weight: 600; color: var(--navy); }
-form[name=form_6926340]:not(#_):not(#_) li.tier-amount .form-radio-item:not(.seg-other):has(input:checked)::after,
-form[name=form_6926340]:not(#_):not(#_) li.tier-amount .form-radio-item.seg-other.is-custom::after {
-  content: ""; position: absolute; top: -9px; right: -9px; width: 22px; height: 22px; border-radius: 50%;
-  background: var(--navy) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") center / 12px no-repeat;
-  box-shadow: 0 0 0 2px #fff;
-}
+form[name=form_6926340]:not(#_):not(#_) li.tier-amount .form-radio-item:not(.seg-other):has(input:checked) label { font-weight: 700; }
 
 /* "Custom amount" tile: dashed until picked, then "$ [input]" */
-form[name=form_6926340]:not(#_):not(#_) li.tier-amount .form-radio-item.seg-other { flex: 1.15 1 0 !important; border-style: dashed !important; }
-form[name=form_6926340]:not(#_):not(#_) .seg-other-label { font-size: 15px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+form[name=form_6926340]:not(#_):not(#_) li.tier-amount .form-radio-item.seg-other { flex: 1.3 1 0 !important; border-style: dashed !important; }
+form[name=form_6926340]:not(#_):not(#_) .seg-other-label { font-size: 13px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--pacific); white-space: nowrap; }
 form[name=form_6926340]:not(#_):not(#_) .seg-other > span:not(.seg-other-label) { display: none; align-items: center; gap: 4px; padding: 0 14px; }
 form[name=form_6926340]:not(#_):not(#_) .seg-other.is-custom .seg-other-label { display: none; }
 form[name=form_6926340]:not(#_):not(#_) .seg-other.is-custom > span:not(.seg-other-label) { display: inline-flex; }
-form[name=form_6926340]:not(#_):not(#_) .seg-cur { font-size: 20px; font-weight: 400; color: var(--ink); }
+form[name=form_6926340]:not(#_):not(#_) .seg-cur { font-size: 20px; font-weight: 500; color: var(--pacific); }
 form[name=form_6926340]:not(#_):not(#_) li.tier-amount input.form-radio-other-input {
   width: 100%; max-width: 110px; height: 34px !important; margin: 0; padding: 0; border: 0; border-radius: 0;
-  background: transparent; box-shadow: none; outline: none; color: var(--ink); font-size: 20px; font-weight: 400; cursor: text;
+  background: transparent; box-shadow: none; outline: none; color: var(--pacific); font-size: 20px; font-weight: 700; cursor: text;
   -moz-appearance: textfield;
 }
 form[name=form_6926340]:not(#_):not(#_) li.tier-amount input.form-radio-other-input::-webkit-outer-spin-button,
 form[name=form_6926340]:not(#_):not(#_) li.tier-amount input.form-radio-other-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
-form[name=form_6926340]:not(#_):not(#_) li.tier-amount input.form-radio-other-input::placeholder { color: #a5a7ae; }
+form[name=form_6926340]:not(#_):not(#_) li.tier-amount input.form-radio-other-input::placeholder { color: var(--horizon); font-weight: 500; }
 
-/* the chosen amount + Continue (no box) */
+/* note + Continue (only once a valid amount is picked) */
 form[name=form_6926340]:not(#_):not(#_) .gift-box {
-  display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 26px; padding: 0; background: none;
+  display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 20px; padding: 0; background: none;
 }
-form[name=form_6926340]:not(#_):not(#_) .gift-amt { display: flex; align-items: baseline; gap: 3px; color: var(--ink); }
-form[name=form_6926340]:not(#_):not(#_) .gift-amt b { font-size: 36px; font-weight: 300; letter-spacing: -0.02em; line-height: 1.1; }
-form[name=form_6926340]:not(#_):not(#_) .gift-amt small { font-size: 14px; color: var(--muted); }
-form[name=form_6926340]:not(#_):not(#_) .gift-line { margin-top: 6px; font-size: 13px; color: var(--muted); }
+form[name=form_6926340]:not(#_):not(#_) .gift-line { margin: 0; font-size: 14px; color: var(--pacific); }
 form[name=form_6926340]:not(#_):not(#_) .amount-go {
-  flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; min-width: 200px; min-height: 50px; padding: 0 30px;
-  border-radius: 999px; background: var(--navy); color: #fff; font-size: 16px; font-weight: 700; cursor: pointer !important; user-select: none;
-  transition: background 0.15s ease;
+  flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; min-width: 166px; min-height: 48px; padding: 0 28px;
+  border-radius: 6px; background: var(--horizon); color: #fff; font-size: 14px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase;
+  cursor: pointer !important; user-select: none; transition: background 0.15s ease;
 }
-form[name=form_6926340]:not(#_):not(#_) .amount-go:hover { background: var(--navy-soft); }
+form[name=form_6926340]:not(#_):not(#_) .amount-go:hover { background: var(--lilac); }
 
 /* "$2,000 is in the Platinum range. Switch to Platinum Member" */
-form[name=form_6926340]:not(#_):not(#_) .gift-warn { margin-top: 22px; font-size: 14px; color: var(--muted); }
+form[name=form_6926340]:not(#_):not(#_) .gift-warn { margin-top: 18px; font-size: 14px; color: var(--pacific); }
 form[name=form_6926340]:not(#_):not(#_) .gift-switch {
-  margin-left: 4px; color: var(--navy); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer !important;
+  margin-left: 4px; color: var(--lilac); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer !important;
 }
 
 @media only screen and (max-width: 960px) {
-  form[name=form_6926340]:not(#_):not(#_) { --tier-cols: 20px minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.2fr); --tier-gap: 18px; }
-  form[name=form_6926340]:not(#_):not(#_) .tier-name { font-size: 21px; }
+  form[name=form_6926340]:not(#_):not(#_) { --tier-cols: 20px minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.2fr); --tier-gap: 16px; }
+  form[name=form_6926340]:not(#_):not(#_) li#id_95 .tier-name { font-size: 22px; }
   form[name=form_6926340]:not(#_):not(#_) .tier-price .cur,
   form[name=form_6926340]:not(#_):not(#_) .tier-price b,
-  form[name=form_6926340]:not(#_):not(#_) .tier-price .tier-plus { font-size: 30px; }
-  /* not enough room to start under Monthly gift: start under the level name */
+  form[name=form_6926340]:not(#_):not(#_) .tier-price .tier-plus { font-size: 26px; }
   form[name=form_6926340]:not(#_):not(#_) li.tier-amount { grid-column: 2 / -1; }
+  form[name=form_6926340]:not(#_):not(#_) li#id_110 h2.sec-title { font-size: 52px; }
 }
 
 @media only screen and (max-width: 760px) {
-  form[name=form_6926340]:not(#_):not(#_) li#id_110 h2.sec-title { font-size: 32px; }
+  form[name=form_6926340]:not(#_):not(#_) { --panel-x: 18px; }
+  form[name=form_6926340]:not(#_):not(#_) li#id_110 h2.sec-title { font-size: 38px; }
+  form[name=form_6926340]:not(#_):not(#_) li#id_95 { padding-top: 28px; border-radius: 18px; }
+  form[name=form_6926340]:not(#_):not(#_) .tier-kicker { margin-bottom: 14px; font-size: 14px; }
   form[name=form_6926340]:not(#_):not(#_) .tier-cols { display: none; }
-  /* circle beside the name; price, perks and picker stack under it */
-  form[name=form_6926340]:not(#_):not(#_) .tier-body { grid-template-columns: 20px minmax(0, 1fr); column-gap: 14px; padding: 24px 2px; }
+  form[name=form_6926340]:not(#_):not(#_) .tier-body { grid-template-columns: 18px minmax(0, 1fr); column-gap: 14px; padding: 22px 0; }
   form[name=form_6926340]:not(#_):not(#_) .tier-price { grid-column: 2; grid-row: 2; margin-top: 6px; }
-  form[name=form_6926340]:not(#_):not(#_) .tier-perks { grid-column: 2; grid-row: 3; margin-top: 12px; }
-  form[name=form_6926340]:not(#_):not(#_) li.tier-amount { grid-column: 2 / -1; grid-row: 4; margin-top: 22px; }
-  form[name=form_6926340]:not(#_):not(#_) li.tier-amount .form-multiple-column { flex-flow: row wrap !important; gap: 10px !important; }
+  form[name=form_6926340]:not(#_):not(#_) .tier-perks { grid-column: 2; grid-row: 3; margin-top: 10px; }
+  form[name=form_6926340]:not(#_):not(#_) li.tier-amount { grid-column: 2 / -1; grid-row: 4; margin-top: 20px; }
+  form[name=form_6926340]:not(#_):not(#_) li.tier-amount .form-multiple-column { flex-flow: row wrap !important; }
   form[name=form_6926340]:not(#_):not(#_) li.tier-amount .form-multiple-column > .form-radio-item {
-    flex: 1 1 calc(50% - 5px) !important; height: 58px !important; min-height: 58px !important;
+    flex: 1 1 calc(50% - 4px) !important; height: 52px !important; min-height: 52px !important;
   }
   form[name=form_6926340]:not(#_):not(#_) li.tier-amount .form-radio-item label { font-size: 18px; }
   form[name=form_6926340]:not(#_):not(#_) li.tier-amount .form-radio-item.seg-other { flex: 1 1 100% !important; }
-  form[name=form_6926340]:not(#_):not(#_) .gift-box { flex-direction: column; align-items: stretch; gap: 16px; }
+  form[name=form_6926340]:not(#_):not(#_) .gift-box { flex-direction: column; align-items: stretch; gap: 14px; }
   form[name=form_6926340]:not(#_):not(#_) .amount-go { width: 100%; }
-  form[name=form_6926340]:not(#_):not(#_) .tier-billing { padding: 0 2px; }
 }
