@@ -357,7 +357,7 @@ form[name=form_6926340]:not(#_):not(#_) li.tier-amount .form-multiple-column > .
   flex: 1 1 0 !important; width: auto !important; min-width: 0 !important; max-width: none !important;
   height: 58px !important; min-height: 58px !important; margin: 0 !important; padding: 0 !important; gap: 0 !important;
   border: 1px solid #e3d3b8 !important; border-radius: 8px !important;
-  background: var(--pearl) !important; box-shadow: 0 1px 0 #d6c3a3, 0 2px 6px rgb(26 35 54 / 0.06) !important;
+  background: #fcf7ee !important; box-shadow: 0 1px 0 #d6c3a3, 0 2px 6px rgb(26 35 54 / 0.06) !important;
   transform: none !important; cursor: pointer;
   transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease, background-color 0.15s ease;
 }
