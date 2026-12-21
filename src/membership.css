@@ -218,7 +218,7 @@ form[name=form_6926340]:not(#_):not(#_) li#id_74 { margin-top: 0; }
 
 /* ---------- Level rows (Chai / Gold / Platinum / Founder) ---------- */
 /* Brand: Pacific #1a2336 · Golden #c1924c · Lilac #5f7ea8 · Horizon #86a4be · Sandstone #dcd0bc · Pearl #fbf4e9
-   Fonts (Adobe kit fhc4piu, loaded by the site): Alverata for headlines, Ariana Pro 600 for body, Serenity for amounts */
+   Fonts (Adobe kit fhc4piu, loaded by the site): Alverata for the page title, Ariana Pro for body and dollar amounts, Serenity for level names and the Custom amount tile */
 form[name=form_6926340]:not(#_):not(#_) {
   --pacific: #1a2336;
   --golden: #c1924c;
@@ -251,16 +251,8 @@ form[name=form_6926340]:not(#_):not(#_) li#id_95 {
   border: 0; border-radius: 24px; background: var(--pearl); font-family: var(--body-font); font-weight: 600; color: var(--pacific);
 }
 form[name=form_6926340]:not(#_):not(#_) li#id_95 * { font-family: inherit; }
-/* amounts stay in Serenity */
-form[name=form_6926340]:not(#_):not(#_) li#id_95 .tier-price *,
-form[name=form_6926340]:not(#_):not(#_) li#id_95 li.tier-amount .form-radio-item label,
-form[name=form_6926340]:not(#_):not(#_) li#id_95 li.tier-amount .form-radio-item label span,
-form[name=form_6926340]:not(#_):not(#_) li#id_95 .seg-cur,
-form[name=form_6926340]:not(#_):not(#_) li#id_95 input.form-radio-other-input { font-family: var(--num-font); }
-/* Serenity's $ has a slanted stroke: draw every $ sign in Ariana Pro instead */
-form[name=form_6926340]:not(#_):not(#_) li#id_95 .tier-price .cur,
-form[name=form_6926340]:not(#_):not(#_) li#id_95 li.tier-amount .form-radio-item label span.amt-cur,
-form[name=form_6926340]:not(#_):not(#_) li#id_95 .seg-cur { font-family: var(--body-font); font-weight: 500; }
+/* dollar amounts use the body font (Ariana Pro); level names and the Custom amount tile use Serenity */
+form[name=form_6926340]:not(#_):not(#_) li#id_95 .seg-other-label { font-family: var(--num-font); }
 form[name=form_6926340]:not(#_):not(#_) div#label_95,
 form[name=form_6926340]:not(#_):not(#_) div#cid_95 > .form-single-column > .form-radio-item > label { display: none !important; }
 form[name=form_6926340]:not(#_):not(#_) div#cid_95 { display: block; float: none; width: 100%; margin: 0; }
@@ -313,7 +305,7 @@ form[name=form_6926340]:not(#_):not(#_) div#cid_95 > .form-single-column > .form
 form[name=form_6926340]:not(#_):not(#_) div#cid_95 > .form-single-column > .form-radio-item:has(> input:focus-visible) .tier-dot { box-shadow: 0 0 0 4px rgb(193 146 76 / 0.25); }
 
 form[name=form_6926340]:not(#_):not(#_) li#id_95 .tier-name {
-  grid-column: 2; grid-row: 1; margin: 0; font-family: var(--head-font); font-size: 26px; font-weight: 400; line-height: 1.2; color: var(--pacific);
+  grid-column: 2; grid-row: 1; margin: 0; font-family: var(--num-font); font-size: 26px; font-weight: 500; line-height: 1.2; color: var(--pacific);
 }
 
 form[name=form_6926340]:not(#_):not(#_) .tier-price { grid-column: 3; grid-row: 1; display: flex; flex-wrap: wrap; align-items: baseline; margin: 0; }
