@@ -276,7 +276,7 @@ form[name=form_6926340]:not(#_):not(#_) div#cid_95 > .form-single-column > .form
   border: 0 !important; border-bottom: 1px solid var(--sandstone) !important; border-radius: 0 !important;
   background: transparent !important; box-shadow: none !important; transform: none !important; outline: none !important; cursor: pointer;
 }
-form[name=form_6926340]:not(#_):not(#_) div#cid_95 > .form-single-column > .form-radio-item:last-of-type,
+form[name=form_6926340]:not(#_):not(#_) div#cid_95 > .form-single-column > .form-radio-item:not(:has(~ .form-radio-item)),
 form[name=form_6926340]:not(#_):not(#_) div#cid_95 > .form-single-column > .form-radio-item:has(+ .form-radio-item > input:checked),
 form[name=form_6926340]:not(#_):not(#_) div#cid_95 > .form-single-column > .form-radio-item:has(+ .clearfix + .form-radio-item > input:checked) {
   border-bottom-color: transparent !important;
