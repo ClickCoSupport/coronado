@@ -437,6 +437,7 @@ form[name=form_6926340]:not(#_):not(#_) .gift-switch {
 
 /* ---------- Payment step ("Complete Your Membership") ---------- */
 /* form card on the left, membership summary on the right; brand colors and fonts as in the level rows */
+form[name=form_6926340]:not(#_):not(#_) { --card-border: var(--sandstone); }
 form[name=form_6926340]:not(#_):not(#_) .member-split { grid-template-columns: minmax(0, 1fr) 300px; gap: 32px; }
 form[name=form_6926340]:not(#_):not(#_) .member-aside { top: 24px; }
 form[name=form_6926340]:not(#_):not(#_) .member-split,
