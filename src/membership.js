@@ -141,22 +141,32 @@
 
         /* click anywhere in the row selects this tier; clicking the selected row again closes it */
         var selectTier = function () {
-          if (!radio.checked) { radio.checked = true; fire(radio, 'change'); return; }
+          if (!radio.checked) { radio.checked = true; fire(radio, 'change'); }
+        };
+        var deselectTier = function () {
           var picked = form.querySelectorAll('li.tier-amount input:checked');
           radio.checked = false;
           clearAmounts(null);
-          /* let the form engine recount the total now that nothing is picked */
           fire(radio, 'change');
           for (var pk = 0; pk < picked.length; pk++) fire(picked[pk], 'change');
           update();
         };
+        /* The ChabadOne form script also checks the radio when the row is clicked, and it can run
+           before us. So decide open/close here, in the capture phase, before any handler runs;
+           a close stops the click so nothing re-checks the radio. */
+        item.addEventListener('click', function (e) {
+          if (e.target.closest('.tier-amount') || !radio.checked) return;
+          e.stopPropagation(); e.preventDefault();
+          deselectTier();
+        }, true);
         item.addEventListener('click', function (e) {
           if (e.target.closest('.tier-amount')) return;   /* amount clicks handled separately */
           selectTier();
         });
         item.addEventListener('keydown', function (e) {
           if ((e.key === ' ' || e.key === 'Enter') && !e.target.closest('.tier-amount')) {
-            e.preventDefault(); selectTier();
+            e.preventDefault();
+            if (radio.checked) deselectTier(); else selectTier();
           }
         });
 
