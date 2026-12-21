@@ -117,8 +117,7 @@
       cols.setAttribute('aria-hidden', 'true');
       ['Level', 'Monthly gift', 'What\u2019s included'].forEach(function (t) { cols.appendChild(el('span', null, t)); });
       tierList.parentNode.insertBefore(cols, tierList);
-      var billNote = el('div', 'tier-billing', 'Billed monthly \u00b7 Cancel anytime');
-      tierList.parentNode.insertBefore(billNote, tierList.nextSibling);
+      tierList.parentNode.insertBefore(el('div', 'tier-kicker', 'Choose your level'), cols);
     }
 
     for (var tp = 0; tp < TIER_PARTS.length; tp++) {
@@ -237,7 +236,7 @@
         var box = el('div', 'gift-box');
         box.innerHTML =
           '<div class="gift-text">' +
-          '<div class="gift-amt"></div><div class="gift-line"></div></div>' +
+          '<div class="gift-line">First gift today, then monthly. Cancel anytime by emailing us.</div></div>' +
           '<span class="amount-go" role="button" tabindex="0">Continue</span>';
         wrap.appendChild(box);
         var warn = el('div', 'gift-warn');
@@ -331,8 +330,6 @@
         box.style.display = ok ? '' : 'none';
         var msg = '';
         if (ok) {
-          box.querySelector('.gift-amt').innerHTML = '<b>' + money(c.amount) + '</b><small>/mo</small>';
-          box.querySelector('.gift-line').textContent = c.name + '. First gift today, then monthly. Cancel anytime by emailing us.';
           box.querySelector('.amount-go').textContent = 'Continue';
         } else if (isCur && c.amount) {
           /* a too-low custom amount only shows once they leave the field */
