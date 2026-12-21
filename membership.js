@@ -44,6 +44,9 @@
 
   function load() {
     if (!document.querySelector(FORM)) return show();
+    /* the page's own @main stylesheet may be a stale copy: src/ replaces it */
+    var stale = document.querySelectorAll('link[href*="/coronado@main/membership.css"]');
+    for (var i = 0; i < stale.length; i++) stale[i].disabled = true;
     latestCommit(function (sha) {
       var base = 'https://cdn.jsdelivr.net/gh/' + REPO + '@' + sha + '/src/';
       var css = document.createElement('link');

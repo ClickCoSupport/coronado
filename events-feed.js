@@ -45,6 +45,9 @@
     /* only the calendar's Events view uses the feed */
     var toggle = document.getElementById('ToggleView_Events');
     if (!toggle || !toggle.checked) return show();
+    /* the page's own @main stylesheet may be a stale copy: src/ replaces it */
+    var stale = document.querySelectorAll('link[href*="/coronado@main/events-feed.css"]');
+    for (var i = 0; i < stale.length; i++) stale[i].disabled = true;
     latestCommit(function (sha) {
       var base = 'https://cdn.jsdelivr.net/gh/' + REPO + '@' + sha + '/src/';
       var css = document.createElement('link');
