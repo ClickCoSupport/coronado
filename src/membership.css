@@ -623,9 +623,10 @@ form[name=form_6926340]:not(#_):not(#_) .members-section .member-marquee {
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
 }
 form[name=form_6926340]:not(#_):not(#_) .members-section .member-lane { margin: 0; padding: 0; -webkit-mask-image: none; mask-image: none; }
-form[name=form_6926340]:not(#_):not(#_) .members-section .member-lane + .member-lane { margin-top: 6px; }
-form[name=form_6926340]:not(#_):not(#_) .members-section .member-track { align-items: center; animation-duration: 60s; }
-form[name=form_6926340]:not(#_):not(#_) .members-section .member-lane-alt .member-track { animation-duration: 60s; animation-direction: reverse; }
+form[name=form_6926340]:not(#_):not(#_) .members-section .member-lane + .member-lane { margin-top: 16px; }
+form[name=form_6926340]:not(#_):not(#_) .members-section .member-track { align-items: center; animation: member-glide 60s linear infinite; will-change: transform; backface-visibility: hidden; transform: translate3d(0, 0, 0); }
+form[name=form_6926340]:not(#_):not(#_) .members-section .member-lane-alt .member-track { animation-direction: reverse; }
+@keyframes member-glide { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
 form[name=form_6926340]:not(#_):not(#_) .members-section .member-marquee:hover .member-track { animation-play-state: paused; }
 form[name=form_6926340]:not(#_):not(#_) .members-section .member-name {
   display: inline-flex; align-items: center; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none;
