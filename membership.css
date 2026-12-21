@@ -470,13 +470,13 @@ form[name=form_6926340]:not(#_):not(#_) li#id_74 { margin-top: 0; }
 form[name=form_6926340]:not(#_):not(#_) .amount-error { font-size: 13px; color: var(--muted); font-weight: 600; }
 
 
-/* ---------- Section head: title left, lede right ---------- */
-form[name=form_6926340]:not(#_):not(#_) .sec-head {
+/* ---------- Top section head (110): title left, lede right ---------- */
+form[name=form_6926340]:not(#_):not(#_) li#id_110 .sec-head {
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 390px); column-gap: 40px; align-items: end; margin: 0 0 30px; text-align: left;
 }
-form[name=form_6926340]:not(#_):not(#_) .sec-head .eyebrow { grid-column: 1 / -1; }
-form[name=form_6926340]:not(#_):not(#_) h2.sec-title { font-size: 44px; line-height: 1.08; }
-form[name=form_6926340]:not(#_):not(#_) p.sec-lede { max-width: none; margin: 0 0 6px; }
+form[name=form_6926340]:not(#_):not(#_) li#id_110 .sec-head .eyebrow { grid-column: 1 / -1; }
+form[name=form_6926340]:not(#_):not(#_) li#id_110 h2.sec-title { font-size: 44px; line-height: 1.08; }
+form[name=form_6926340]:not(#_):not(#_) li#id_110 p.sec-lede { max-width: none; margin: 0 0 6px; }
 
 /* ---------- Level rows (Chai / Gold / Platinum / Founder) ---------- */
 form[name=form_6926340]:not(#_):not(#_) {
@@ -498,7 +498,6 @@ form[name=form_6926340]:not(#_):not(#_) div#cid_95 .form-radio-item { border-rad
 form[name=form_6926340]:not(#_):not(#_) div#cid_95 .form-radio-item:has(input:checked) {
   border: 1px solid var(--navy); box-shadow: 0 0 0 1px var(--navy); transform: none;
 }
-form[name=form_6926340]:not(#_):not(#_) div#cid_95 .form-radio-item:has(#input_95_3) { background: #eef0f5; }
 form[name=form_6926340]:not(#_):not(#_) div#cid_95 .form-radio-item .tier-body,
 form[name=form_6926340]:not(#_):not(#_) div#cid_95 .form-radio-item:has(input:checked) .tier-body {
   display: grid; grid-template-columns: var(--tier-cols); column-gap: 24px; align-items: center; padding: 22px 24px;
@@ -556,9 +555,9 @@ form[name=form_6926340]:not(#_):not(#_) li.tier-amount .form-input { max-width: 
 }
 
 @media only screen and (max-width: 760px) {
-  form[name=form_6926340]:not(#_):not(#_) .sec-head { display: block; }
-  form[name=form_6926340]:not(#_):not(#_) h2.sec-title { font-size: 32px; }
-  form[name=form_6926340]:not(#_):not(#_) p.sec-lede { margin-top: 10px; }
+  form[name=form_6926340]:not(#_):not(#_) li#id_110 .sec-head { display: block; }
+  form[name=form_6926340]:not(#_):not(#_) li#id_110 h2.sec-title { font-size: 32px; }
+  form[name=form_6926340]:not(#_):not(#_) li#id_110 p.sec-lede { margin-top: 10px; }
   form[name=form_6926340]:not(#_):not(#_) .tier-cols { display: none; }
   form[name=form_6926340]:not(#_):not(#_) div#cid_95 .form-radio-item { max-width: none; }
   form[name=form_6926340]:not(#_):not(#_) div#cid_95 .form-radio-item .tier-body,
