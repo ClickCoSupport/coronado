@@ -318,7 +318,7 @@ form[name=form_6926340]:not(#_):not(#_) .tier-price b,
 form[name=form_6926340]:not(#_):not(#_) .tier-price .tier-plus {
   margin: 0; font-size: 22px; font-weight: 500; letter-spacing: -0.01em; line-height: 1.1; color: var(--pacific);
 }
-form[name=form_6926340]:not(#_):not(#_) .tier-price .tier-to { margin-left: 6px; font-size: 13px; font-weight: 500; color: var(--lilac); }
+form[name=form_6926340]:not(#_):not(#_) .tier-price .tier-to { margin-left: 6px; font-size: 13px; font-weight: 500; color: var(--pacific); }
 form[name=form_6926340]:not(#_):not(#_) .tier-price .per { margin-left: 3px; font-size: 13px; font-weight: 500; color: var(--lilac); }
 form[name=form_6926340]:not(#_):not(#_) .tier-price .per i { padding: 0 3px 0 0; font-style: normal; }
 
