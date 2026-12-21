@@ -1,6 +1,5 @@
 /* Membership Form — Chabad of Coronado (form 6926340) */
-/* Loaded from GitHub via jsDelivr. One line on the ChabadOne page:
-   <script src="https://cdn.jsdelivr.net/gh/ClickCoSupport/coronado@main/membership.js"></script> */
+/* Loaded by the loader in /membership.js, from this folder at the newest commit. */
 
 
 /* ---- 1. ChabadOne form redesign loader ---- */
@@ -61,11 +60,12 @@
    Member info   = header 114 through field 40 (gated by checkbox 112)
    Members list  = title 111 + names 107 (marquee) */
 (function () {
+  /* in order, lowest level first: used to find which level an amount belongs to */
   var RANGES = {
-    'chaimember':     { lo: 180,  hi: 539,   step: 10,  amounts: 'cid_102' },
-    'goldmember':     { lo: 540,  hi: 999,   step: 10,  amounts: 'cid_103' },
-    'platinummember': { lo: 1000, hi: 4999,  step: 10,  amounts: 'cid_104' },
-    'foundermember':  { lo: 5000, hi: 25000, step: 100, amounts: 'cid_118' }
+    'chaimember':     { lo: 180,  hi: 539,      amounts: 'cid_102' },
+    'goldmember':     { lo: 540,  hi: 999,      amounts: 'cid_103' },
+    'platinummember': { lo: 1000, hi: 4999,     amounts: 'cid_104' },
+    'foundermember':  { lo: 5000, hi: Infinity, amounts: 'cid_118' }
   };
 
   function fire(elm, type) { var e = document.createEvent('HTMLEvents'); e.initEvent(type, true, true); elm.dispatchEvent(e); }
@@ -118,29 +118,26 @@
       ['Level', 'Monthly gift', 'What\u2019s included'].forEach(function (t) { cols.appendChild(el('span', null, t)); });
       tierList.parentNode.insertBefore(cols, tierList);
     }
+
     for (var tp = 0; tp < TIER_PARTS.length; tp++) {
       (function (part) {
         var radio = form.querySelector('#' + part.radio);
         var item = radio ? radio.closest('.form-radio-item') : null;
         if (!item) return;
-        var label = item.querySelector('label');
         var blurbLi = form.querySelector('#' + part.blurb);
         var amountLi = form.querySelector('#' + part.amount);
 
-        /* body holds: head (name/price), button, amount, then perks last */
+        /* row holds: radio circle, name + price, perks, then the amount picker underneath */
         var body = el('div', 'tier-body');
+        body.appendChild(el('span', 'tier-dot'));
         var blurbInner = blurbLi ? blurbLi.querySelector('.form-html') : null;
         var headPart = blurbInner ? blurbInner.querySelector('.tier-head') : null;
         var perksPart = blurbInner ? blurbInner.querySelector('.tier-perks') : null;
         if (headPart) body.appendChild(headPart);
-        /* "Choose Chai", "Choose Gold", ... from the option name */
-        var cta = el('span', 'tier-cta');
-        cta.appendChild(el('span', 'tier-cta-pick', 'Choose ' + String(radio.value).replace(/\s*member\s*$/i, '')));
-        cta.appendChild(el('span', 'tier-cta-on', 'Selected'));
-        body.appendChild(cta);
+        if (perksPart) body.appendChild(perksPart);
         item.appendChild(body);
 
-        /* click anywhere in the card selects this tier */
+        /* click anywhere in the row selects this tier */
         var selectTier = function () {
           if (!radio.checked) { radio.checked = true; fire(radio, 'change'); }
         };
@@ -154,8 +151,7 @@
           }
         });
 
-        /* amount field sits after the body but still inside the card; its own
-           clicks handle the chips and must not bubble up to selectTier */
+        /* amount field sits inside the row; its own clicks must not bubble up to selectTier */
         if (amountLi) {
           amountLi.className = (amountLi.className || '').replace(/form-field-hidden/g, '');
           amountLi.style.display = '';
@@ -163,34 +159,45 @@
           body.appendChild(amountLi);
           amountLi.addEventListener('click', function (e) { e.stopPropagation(); });
         }
-        /* perks last, so button + amount sit above them */
-        if (perksPart) body.appendChild(perksPart);
         if (blurbLi) blurbLi.parentNode.removeChild(blurbLi);
       })(TIER_PARTS[tp]);
     }
 
-    /* 4. Amount fields: Other box + slider + heading + note + Continue */
+    /* 4. Amount fields: preset bar + "Custom amount" segment + summary box / range note */
     var amountCids = ['cid_102', 'cid_103', 'cid_104', 'cid_118'];
     for (var o = 0; o < amountCids.length; o++) {
       (function (cid) {
+        var wrap = form.querySelector('#' + cid);
+        if (!wrap || wrap.querySelector('.gift-box')) return;
         var id = cid.replace('cid_', '');
         var otherRadio = form.querySelector('#other_' + id);
         var otherInput = form.querySelector('#input_' + id);
+
+        wrap.insertBefore(el('div', 'amount-head', 'Choose your monthly gift'), wrap.firstChild);
+
         if (otherRadio && otherInput) {
-          otherInput.placeholder = 'Other';
+          otherInput.placeholder = 'Amount';
           otherInput.setAttribute('inputmode', 'decimal');
+          otherInput.setAttribute('aria-label', 'Custom monthly amount');
           var item = otherRadio.closest('.form-radio-item');
-          if (item) item.addEventListener('click', function () {
-            if (!otherRadio.checked) otherRadio.click();
-            otherInput.disabled = false; otherInput.focus();
-          });
+          if (item) {
+            item.classList.add('seg-other');
+            var holder = otherInput.parentNode;
+            item.insertBefore(el('span', 'seg-other-label', 'Custom amount'), holder);
+            holder.insertBefore(el('span', 'seg-cur', '$'), otherInput);
+            item.addEventListener('click', function () {
+              if (!otherRadio.checked) otherRadio.click();
+              otherInput.disabled = false; otherInput.focus();
+              if (window.__memberUpdate) window.__memberUpdate();
+            });
+          }
           var presets = form.querySelectorAll('#' + cid + ' input[type="radio"]:not(.form-radio-other)');
           for (var t = 0; t < presets.length; t++) {
             presets[t].addEventListener('change', function () {
               if (this.checked && otherInput.value !== '') { otherInput.value = ''; fire(otherInput, 'input'); fire(otherInput, 'change'); }
             });
           }
-          /* only check the minimum once they leave the field (not mid-typing) */
+          /* only flag a too-low amount once they leave the field (not mid-typing) */
           otherInput.addEventListener('blur', function () {
             otherInput.setAttribute('data-touched', '1');
             if (window.__memberUpdate) window.__memberUpdate();
@@ -200,64 +207,33 @@
             if (window.__memberUpdate) window.__memberUpdate();
           });
         }
+
+        var box = el('div', 'gift-box');
+        box.innerHTML =
+          '<div class="gift-text"><div class="gift-cap">Your monthly gift</div>' +
+          '<div class="gift-amt"></div><div class="gift-line"></div></div>' +
+          '<span class="amount-go" role="button" tabindex="0">Continue</span>';
+        wrap.appendChild(box);
+        var warn = el('div', 'gift-warn');
+        warn.setAttribute('role', 'status');
+        wrap.appendChild(warn);
+        /* "Switch to Gold Member" — the warn sits inside the amount field, whose clicks stop there */
+        var doSwitch = function (e) {
+          var b = e.target.closest('.gift-switch');
+          if (!b) return;
+          e.preventDefault();
+          switchTier(b.getAttribute('data-tier'), num(b.getAttribute('data-amount')));
+        };
+        warn.addEventListener('click', doSwitch);
+        warn.addEventListener('keydown', function (e) { if (e.key === ' ' || e.key === 'Enter') doSwitch(e); });
       })(amountCids[o]);
     }
 
-    for (var sKey in RANGES) {
-      if (!RANGES.hasOwnProperty(sKey)) continue;
-      (function (cfg) {
-        var wrap = form.querySelector('#' + cfg.amounts);
-        if (!wrap || wrap.querySelector('.amount-slider')) return;
-        var id = cfg.amounts.replace('cid_', '');
-        var otherInput = form.querySelector('#input_' + id);
-        var otherRadio = form.querySelector('#other_' + id);
-
-        if (!wrap.querySelector('.amount-head'))
-          wrap.insertBefore(el('div', 'amount-head', 'Choose your monthly amount'), wrap.firstChild);
-
-        var slider = document.createElement('input');
-        slider.type = 'range'; slider.min = cfg.lo; slider.max = cfg.hi; slider.step = cfg.step; slider.value = cfg.lo;
-        slider.className = 'amount-range';
-        slider.setAttribute('aria-label', 'Choose your monthly amount');
-        var row = el('div', 'amount-slider'); row.appendChild(slider); wrap.appendChild(row);
-
-        wrap.appendChild(el('div', 'amount-note'));
-
-        var go = el('span', 'amount-go is-off');
-        go.setAttribute('role', 'button'); go.setAttribute('tabindex', '0'); go.textContent = 'Continue';
-        wrap.appendChild(go);
-
-        var paint = function (v) {
-          var pct = ((v - cfg.lo) / (cfg.hi - cfg.lo)) * 100;
-          slider.style.background = 'linear-gradient(to right, var(--navy) 0%, var(--navy) ' + pct + '%, #e1e4ee ' + pct + '%, #e1e4ee 100%)';
-        };
-        slider.addEventListener('input', function () {
-          var v = num(this.value); paint(v);
-          if (otherRadio && !otherRadio.checked) otherRadio.click();
-          if (otherInput) { otherInput.disabled = false; otherInput.value = v; fire(otherInput, 'input'); fire(otherInput, 'change'); }
-        });
-        slider.addEventListener('reset-paint', function () { paint(cfg.lo); });
-
-        var sync = function () {
-          var picked = form.querySelector('#' + cfg.amounts + ' input[type="radio"]:checked');
-          var v = 0;
-          if (picked && picked.className.indexOf('form-radio-other') !== -1) v = otherInput ? num(otherInput.value) : 0;
-          else if (picked) v = num(picked.value);
-          if (!v) return;
-          slider.value = Math.min(Math.max(v, cfg.lo), cfg.hi);
-          paint(num(slider.value));
-        };
-        var ins = form.querySelectorAll('#' + cfg.amounts + ' input');
-        for (var q = 0; q < ins.length; q++) { ins[q].addEventListener('change', sync); ins[q].addEventListener('input', sync); }
-        paint(cfg.lo);
-      })(RANGES[sKey]);
-    }
-
     /* 5. Current selection */
+    var tierRadios = Array.prototype.filter.call(form.querySelectorAll('#cid_95 input[type="radio"]'), function (r) { return /^q95(_|$)/.test(r.name || ''); });
     function current() {
-      var tr = form.querySelectorAll('#cid_95 input[type="radio"]:checked');
       var tier = null;
-      for (var i = 0; i < tr.length; i++) if (/^q95(_|$)/.test(tr[i].name || '')) { tier = tr[i]; break; }
+      for (var i = 0; i < tierRadios.length; i++) if (tierRadios[i].checked) { tier = tierRadios[i]; break; }
       var cfg = tier ? RANGES[key(tier.value)] : null;
       if (!tier || !cfg) return null;
       var picked = form.querySelector('#' + cfg.amounts + ' input[type="radio"]:checked');
@@ -268,6 +244,14 @@
       } else if (picked) amount = num(picked.value);
       return { name: tier.value, cfg: cfg, amount: amount };
     }
+    /* the level an amount belongs to, or null if it's below every level */
+    function tierFor(amount) {
+      for (var k in RANGES) if (RANGES.hasOwnProperty(k) && amount >= RANGES[k].lo && amount <= RANGES[k].hi) {
+        for (var i = 0; i < tierRadios.length; i++) if (key(tierRadios[i].value) === k) return tierRadios[i];
+      }
+      return null;
+    }
+    function inRange(c) { return c && c.amount && c.amount >= c.cfg.lo && c.amount <= c.cfg.hi; }
 
     /* 6. Recap card */
     var recap = el('div', 'tier-recap');
@@ -275,7 +259,7 @@
       '<div class="tier-recap-cap">Your membership</div>' +
       '<div class="tier-recap-tier"></div>' +
       '<div class="tier-recap-amount"></div>' +
-      '<div class="tier-recap-note">Charged today, then the 1st of every month. Cancel anytime.</div>' +
+      '<div class="tier-recap-note">First gift today, then monthly. Cancel anytime by emailing us.</div>' +
       '<span class="tier-recap-edit" role="button" tabindex="0">\u2190 Change membership</span>';
     var wrapEl = form.querySelector('.custom-form-wrap');
     if (wrapEl) {
@@ -302,45 +286,78 @@
         for (var i = 0; i < inputs.length; i++) {
           var inp = inputs[i];
           if (inp.type === 'radio') inp.checked = false;
-          else if (inp.className.indexOf('form-radio-other-input') !== -1) { inp.value = ''; inp.disabled = true; }
+          else if (inp.className.indexOf('form-radio-other-input') !== -1) { inp.value = ''; inp.disabled = true; inp.removeAttribute('data-touched'); }
         }
-        var sl = box.querySelector('.amount-range'); if (sl) { sl.value = sl.min; fire(sl, 'reset-paint'); }
       }
     }
     function update() {
       var c = current(); var cfg = c ? c.cfg : null;
       for (var i = 0; i < amountCids.length; i++) {
-        var box = form.querySelector('#' + amountCids[i]); if (!box) continue;
-        var isCur = cfg && cfg.amounts === amountCids[i];
-        var note = box.querySelector('.amount-note'); var go = box.querySelector('.amount-go');
-        /* below the tier minimum? only flag it once the Other field is blurred,
-           so typing "2" on the way to "200" doesn't warn mid-entry. */
-        var otherBox = form.querySelector('#input_' + amountCids[i].replace('cid_', ''));
-        var touched = otherBox && otherBox.getAttribute('data-touched');
-        var below = isCur && c.amount && c.amount < cfg.lo;   /* actually below the floor */
-        var showWarn = below && touched;                      /* but only warn after blur */
-        if (note) {
-          if (showWarn) note.innerHTML = '<span class="amount-error">The minimum for this membership is ' + money(cfg.lo) + '/mo.</span>';
-          else note.innerHTML = (isCur && c.amount) ? '<b>' + money(c.amount) + '</b> a month. <br>Charged today, then the 1st of every month.' : 'Pick an amount or drag the meter.';
+        var cid = amountCids[i];
+        var wrap = form.querySelector('#' + cid); if (!wrap) continue;
+        var otherRadio = form.querySelector('#other_' + cid.replace('cid_', ''));
+        var otherItem = otherRadio ? otherRadio.closest('.form-radio-item') : null;
+        if (otherItem) otherItem.classList.toggle('is-custom', !!otherRadio.checked);
+        var box = wrap.querySelector('.gift-box'); var warn = wrap.querySelector('.gift-warn');
+        if (!box || !warn) continue;
+        var isCur = cfg && cfg.amounts === cid;
+        var ok = isCur && inRange(c);
+        box.style.display = ok ? '' : 'none';
+        warn.innerHTML = ''; warn.style.display = 'none';
+        if (ok) {
+          box.querySelector('.gift-amt').innerHTML = '<b>' + money(c.amount) + '</b><small> / mo</small>';
+          box.querySelector('.gift-line').textContent = c.name + '. First gift today, then monthly. Cancel anytime by emailing us.';
+          box.querySelector('.amount-go').textContent = 'Continue';
+        } else if (isCur && c.amount) {
+          /* a too-low custom amount only shows once they leave the field */
+          var otherBox = form.querySelector('#input_' + cid.replace('cid_', ''));
+          var touched = otherBox && otherBox.getAttribute('data-touched');
+          var fit = tierFor(c.amount);
+          if (fit && c.amount > cfg.hi || fit && touched) {
+            var short = String(fit.value).replace(/\s*member\s*$/i, '');
+            warn.innerHTML = money(c.amount) + ' is in the ' + short + ' range. ' +
+              '<span class="gift-switch" role="button" tabindex="0" data-tier="' + fit.id + '" data-amount="' + c.amount + '">Switch to ' + fit.value + '</span>';
+            warn.style.display = '';
+          } else if (!fit && touched) {
+            warn.textContent = 'The minimum for ' + c.name + ' is ' + money(cfg.lo) + '/mo.';
+            warn.style.display = '';
+          }
         }
-        if (go) { var ready = isCur && c.amount && !below; go.className = 'amount-go' + (ready ? '' : ' is-off'); go.textContent = ready ? 'Continue \u00b7 ' + money(c.amount) + '/mo' : 'Continue'; }
       }
-      if (c && c.amount) {
+      if (inRange(c)) {
         var rt = recap.querySelector('.tier-recap-tier'); var ra = recap.querySelector('.tier-recap-amount');
         if (rt) rt.textContent = c.name;
         if (ra) ra.innerHTML = '<b>' + money(c.amount) + '</b><small>/mo</small>';
       }
     }
     window.__memberUpdate = update;
+
+    /* move to another level, keeping the amount as that level's custom amount */
+    function switchTier(radioId, amount) {
+      var radio = form.querySelector('#' + radioId);
+      if (!radio || !amount) return;
+      if (!radio.checked) { radio.checked = true; fire(radio, 'change'); }
+      var cfg = RANGES[key(radio.value)]; if (!cfg) return;
+      var id = cfg.amounts.replace('cid_', '');
+      var otherRadio = form.querySelector('#other_' + id);
+      var otherInput = form.querySelector('#input_' + id);
+      if (!otherRadio || !otherInput) return;
+      if (!otherRadio.checked) otherRadio.click();
+      otherInput.disabled = false; otherInput.value = amount;
+      otherInput.setAttribute('data-touched', '1');
+      fire(otherInput, 'input'); fire(otherInput, 'change');
+      update();
+      var row = radio.closest('.form-radio-item');
+      if (row && row.scrollIntoView) row.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
     function reveal() {
-      var c = current(); if (!c || !c.amount) return;
-      if (c.amount < c.cfg.lo) return;   /* below the tier minimum */
+      var c = current(); if (!inRange(c)) return;
       if (form.className.indexOf('tiers-picked') === -1) form.className += ' tiers-picked';
       form.className = form.className.replace(/\s*tiers-collapsed/g, '') + ' tiers-collapsed';
       var target = form.querySelector('.member-split') || form.querySelector('.custom-form-wrap');
       if (target && target.scrollIntoView) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
-    var tierRadios = Array.prototype.filter.call(form.querySelectorAll('#cid_95 input[type="radio"]'), function (r) { return /^q95(_|$)/.test(r.name || ''); });
     for (var r = 0; r < tierRadios.length; r++) {
       tierRadios[r].addEventListener('change', function () {
         var cid = (RANGES[key(this.value)] || {}).amounts;
@@ -355,8 +372,8 @@
     }
     (function () {
       var watch = [];
-      ['#cid_102 input', '#cid_103 input', '#cid_104 input', '#cid_118 input'].forEach(function (sel) {
-        var ns = form.querySelectorAll(sel); for (var i = 0; i < ns.length; i++) watch.push(ns[i]);
+      amountCids.forEach(function (cid) {
+        var ns = form.querySelectorAll('#' + cid + ' input'); for (var i = 0; i < ns.length; i++) watch.push(ns[i]);
       });
       for (var i = 0; i < watch.length; i++) { watch[i].addEventListener('change', update); watch[i].addEventListener('input', update); }
     })();
