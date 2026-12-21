@@ -303,7 +303,7 @@ form[name=form_6926340]:not(#_):not(#_) .tier-perk-tbd { font-style: italic; col
 
 /* ---------- Open row: amount picker ---------- */
 form[name=form_6926340]:not(#_):not(#_) li.tier-amount {
-  display: none; grid-column: 1 / -1; grid-row: 2; width: 100%; max-width: none; margin: 22px 0 0; padding: 22px 0 0;
+  display: none; grid-column: 2 / -1; grid-row: 2; width: 100%; max-width: none; margin: 22px 0 0; padding: 22px 0 0;
   border: 0; border-top: 1px solid #e8eaee; background: transparent; cursor: default;
 }
 form[name=form_6926340]:not(#_):not(#_) div#cid_95 > .form-single-column > .form-radio-item:has(> input:checked) li.tier-amount { display: block; }
@@ -397,7 +397,7 @@ form[name=form_6926340]:not(#_):not(#_) .gift-switch {
   form[name=form_6926340]:not(#_):not(#_) .tier-body { grid-template-columns: 20px minmax(0, 1fr); column-gap: 12px; padding: 18px 16px; }
   form[name=form_6926340]:not(#_):not(#_) .tier-price { grid-column: 2; grid-row: 2; margin-top: 6px; }
   form[name=form_6926340]:not(#_):not(#_) .tier-perks { grid-column: 2; grid-row: 3; margin-top: 10px; }
-  form[name=form_6926340]:not(#_):not(#_) li.tier-amount { grid-column: 1 / -1; grid-row: 4; margin-top: 16px; padding-top: 16px; }
+  form[name=form_6926340]:not(#_):not(#_) li.tier-amount { grid-column: 2 / -1; grid-row: 4; margin-top: 16px; padding-top: 16px; }
   form[name=form_6926340]:not(#_):not(#_) li.tier-amount .form-multiple-column { flex-flow: row wrap !important; }
   form[name=form_6926340]:not(#_):not(#_) li.tier-amount .form-multiple-column > .form-radio-item {
     flex: 1 1 0 !important; border-bottom: 1px solid var(--seg-line) !important;
