@@ -505,12 +505,13 @@ form[name=form_6926340]:not(#_):not(#_) .custom-form-wrap textarea:focus {
 
 /* total */
 form[name=form_6926340]:not(#_):not(#_) .custom-form-wrap > li#id_106 {
-  display: flex; align-items: center; justify-content: space-between; gap: 16px;
-  margin: 8px 36px 24px; padding: 20px 0; border-top: 1px solid var(--sandstone); border-bottom: 1px solid var(--sandstone);
+  display: flex !important; flex-direction: row !important; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 16px;
+  width: auto !important; max-width: none; box-sizing: border-box;
+  margin: 8px 36px 24px; padding: 20px 0 !important; border-top: 1px solid var(--sandstone); border-bottom: 1px solid var(--sandstone);
 }
-form[name=form_6926340]:not(#_):not(#_) li#id_106 div#label_106 { width: auto; margin: 0; padding: 0; }
+form[name=form_6926340]:not(#_):not(#_) li#id_106 div#label_106 { flex: 0 1 auto; width: auto !important; margin: 0; padding: 0; }
 form[name=form_6926340]:not(#_):not(#_) li#id_106 div#label_106 label { font-size: 13px; font-weight: 700; color: var(--pacific); }
-form[name=form_6926340]:not(#_):not(#_) li#id_106 div#cid_106 { width: auto; margin: 0; }
+form[name=form_6926340]:not(#_):not(#_) li#id_106 div#cid_106 { flex: 0 0 auto; width: auto !important; margin: 0; text-align: right; }
 form[name=form_6926340]:not(#_):not(#_) li#id_106 div#total_amount {
   font-family: var(--num-font); font-size: 32px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.1; color: var(--pacific);
 }
