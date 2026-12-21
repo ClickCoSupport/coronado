@@ -1,4 +1,4 @@
-/* Membership form — 6926340 (restructured, tier cards) */
+/* Membership form — 6926340 (restructured, level rows) */
 
 form[name='form_6926340']:not(#_):not(#_) {
   --navy: #1b2a5c;
@@ -52,10 +52,11 @@ form[name=form_6926340]:not(#_):not(#_) div#cid_95 .form-radio-item:has(input:ch
 form[name=form_6926340]:not(#_):not(#_) div#cid_95 .form-radio-item:has(input:focus-visible) {
   outline: 2px solid var(--navy); outline-offset: 3px;
 }
-/* hide the three tier radios' own labels (names come from .tier-name) */
+/* hide the tier radios' own labels (names come from .tier-name) */
 form[name=form_6926340]:not(#_):not(#_) label#label_input_95_0,
 form[name=form_6926340]:not(#_):not(#_) label#label_input_95_1,
-form[name=form_6926340]:not(#_):not(#_) label#label_input_95_2 { display: none !important; }
+form[name=form_6926340]:not(#_):not(#_) label#label_input_95_2,
+form[name=form_6926340]:not(#_):not(#_) label#label_input_95_3 { display: none !important; }
 
 /* ---------- Tier body (blurb + cta + amount), folded in by JS ---------- */
 form[name=form_6926340]:not(#_):not(#_) .tier-body { display: flex; flex-direction: column; padding: 24px 22px; padding-bottom: 40px; }
@@ -76,7 +77,6 @@ form[name=form_6926340]:not(#_):not(#_) .tier-cta {
   border: 1.5px solid var(--navy); border-radius: 12px; background: transparent; color: var(--navy);
   font-size: 15px; font-weight: 700; transition: background 0.18s ease, color 0.18s ease;
 }
-form[name=form_6926340]:not(#_):not(#_) .tier-cta::before { content: "Choose Membership"; }
 form[name=form_6926340]:not(#_):not(#_) div#cid_95 .form-radio-item:hover .tier-cta { background: var(--navy); border-color: var(--navy); color: #fff; }
 form[name=form_6926340]:not(#_):not(#_) div#cid_95 .form-radio-item:has(input:checked) .tier-cta { display: none; }
 
@@ -94,7 +94,7 @@ form[name=form_6926340]:not(#_):not(#_) .tier-perk-tick {
 form[name=form_6926340]:not(#_):not(#_) li.tier-amount { display: none; width: 100%; max-width: none; margin: 18px 0 0; padding: 18px 0 0; border: 0; border-top: 1px solid var(--card-border); background: transparent; }
 form[name=form_6926340]:not(#_):not(#_) div#cid_95 .form-radio-item:has(input:checked) li.tier-amount { display: block; }
 form[name=form_6926340]:not(#_):not(#_) li.tier-amount .form-label-left,
-form[name=form_6926340] div#label_102, form[name=form_6926340] div#label_103, form[name=form_6926340] div#label_104 { display: none !important; }
+form[name=form_6926340] div#label_102, form[name=form_6926340] div#label_103, form[name=form_6926340] div#label_104, form[name=form_6926340] div#label_118 { display: none !important; }
 form[name=form_6926340]:not(#_):not(#_) li.tier-amount .form-input { display: block; float: none; width: 100%; margin: 0; }
 form[name=form_6926340]:not(#_):not(#_) li.tier-amount .clearfix,
 form[name=form_6926340]:not(#_):not(#_) li.tier-amount br { display: none; }
@@ -245,7 +245,8 @@ form[name=form_6926340]:not(#_):not(#_) .member-name { display: inline-flex; ali
 form[name=form_6926340]:not(#_):not(#_) .form-all { max-width: none; padding: 0 0 60px; margin: 0; }
 form[name=form_6926340]:not(#_):not(#_) div#cid_102 .form-single-column,
 form[name=form_6926340]:not(#_):not(#_) div#cid_103 .form-single-column,
-form[name=form_6926340]:not(#_):not(#_) div#cid_104 .form-single-column { gap: 0; }
+form[name=form_6926340]:not(#_):not(#_) div#cid_104 .form-single-column,
+form[name=form_6926340]:not(#_):not(#_) div#cid_118 .form-single-column { gap: 0; }
 
 /* ---------- Mobile ---------- */
 @media only screen and (max-width: 760px) {
@@ -467,3 +468,111 @@ form[name=form_6926340]:not(#_):not(#_) li#id_74 { margin-top: 0; }
 
 /* ---------- Below-minimum amount warning ---------- */
 form[name=form_6926340]:not(#_):not(#_) .amount-error { font-size: 13px; color: var(--muted); font-weight: 600; }
+
+
+/* ---------- Section head: title left, lede right ---------- */
+form[name=form_6926340]:not(#_):not(#_) .sec-head {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 390px); column-gap: 40px; align-items: end; margin: 0 0 30px; text-align: left;
+}
+form[name=form_6926340]:not(#_):not(#_) .sec-head .eyebrow { grid-column: 1 / -1; }
+form[name=form_6926340]:not(#_):not(#_) h2.sec-title { font-size: 44px; line-height: 1.08; }
+form[name=form_6926340]:not(#_):not(#_) p.sec-lede { max-width: none; margin: 0 0 6px; }
+
+/* ---------- Level rows (Chai / Gold / Platinum / Founder) ---------- */
+form[name=form_6926340]:not(#_):not(#_) {
+  --tier-cols: minmax(140px, 1fr) minmax(170px, 1.05fr) minmax(0, 1.75fr) 150px;
+}
+form[name=form_6926340]:not(#_):not(#_) div#cid_95 .form-single-column,
+form[name=form_6926340]:not(#_):not(#_) div#cid_95 .form-single-column:has(input:checked) {
+  display: flex; flex-direction: column; gap: 12px; align-items: stretch;
+}
+
+/* column labels */
+form[name=form_6926340]:not(#_):not(#_) .tier-cols {
+  display: grid; grid-template-columns: var(--tier-cols); column-gap: 24px; padding: 0 25px 10px;
+  font-size: 13px; font-weight: 500; color: var(--muted);
+}
+
+/* the row */
+form[name=form_6926340]:not(#_):not(#_) div#cid_95 .form-radio-item { border-radius: 14px; }
+form[name=form_6926340]:not(#_):not(#_) div#cid_95 .form-radio-item:has(input:checked) {
+  border: 1px solid var(--navy); box-shadow: 0 0 0 1px var(--navy); transform: none;
+}
+form[name=form_6926340]:not(#_):not(#_) div#cid_95 .form-radio-item:has(#input_95_3) { background: #eef0f5; }
+form[name=form_6926340]:not(#_):not(#_) div#cid_95 .form-radio-item .tier-body,
+form[name=form_6926340]:not(#_):not(#_) div#cid_95 .form-radio-item:has(input:checked) .tier-body {
+  display: grid; grid-template-columns: var(--tier-cols); column-gap: 24px; align-items: center; padding: 22px 24px;
+}
+form[name=form_6926340]:not(#_):not(#_) .tier-head { display: contents; }
+form[name=form_6926340]:not(#_):not(#_) .tier-name { grid-column: 1; grid-row: 1; font-size: 19px; font-weight: 700; letter-spacing: -0.01em; }
+form[name=form_6926340]:not(#_):not(#_) .tier-price { grid-column: 2; grid-row: 1; flex-wrap: wrap; gap: 0; margin: 0; }
+form[name=form_6926340]:not(#_):not(#_) .tier-perks { grid-column: 3; grid-row: 1; }
+form[name=form_6926340]:not(#_):not(#_) .tier-cta { grid-column: 4; grid-row: 1; }
+form[name=form_6926340]:not(#_):not(#_) li.tier-amount { grid-column: 1 / -1; grid-row: 2; }
+
+/* price: $180 – $539 / mo */
+form[name=form_6926340]:not(#_):not(#_) .tier-price .cur,
+form[name=form_6926340]:not(#_):not(#_) .tier-price b,
+form[name=form_6926340]:not(#_):not(#_) .tier-price .tier-plus {
+  align-self: baseline; margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; color: var(--ink);
+}
+form[name=form_6926340]:not(#_):not(#_) .tier-price .tier-to { margin-left: 7px; font-size: 17px; font-weight: 600; color: var(--muted); }
+form[name=form_6926340]:not(#_):not(#_) .tier-price .per { margin-left: 5px; font-size: 15px; font-weight: 500; color: var(--muted); }
+form[name=form_6926340]:not(#_):not(#_) .tier-price .per i { padding-right: 3px; }
+
+/* what's included */
+form[name=form_6926340]:not(#_):not(#_) .tier-perks { gap: 4px; margin: 0; padding: 0; border: 0; }
+form[name=form_6926340]:not(#_):not(#_) .tier-perks-lead { margin: 0 0 2px; font-size: 13px; line-height: 1.4; color: var(--muted); }
+form[name=form_6926340]:not(#_):not(#_) .tier-perk { gap: 7px; font-size: 14.5px; line-height: 1.4; }
+form[name=form_6926340]:not(#_):not(#_) .tier-perk-tick { width: auto; height: auto; margin-top: 3px; background: none; border-radius: 0; }
+form[name=form_6926340]:not(#_):not(#_) .tier-perk-tick svg { width: 13px; height: 13px; stroke: var(--ink); }
+form[name=form_6926340]:not(#_):not(#_) .tier-perk-tbd { font-style: italic; color: var(--muted); }
+
+/* Choose button; turns into "Selected" on the picked row */
+form[name=form_6926340]:not(#_):not(#_) .tier-cta {
+  width: 100%; min-height: 46px; margin: 0; padding: 6px 14px; box-sizing: border-box;
+  border-radius: 999px; font-size: 15px; font-weight: 600; line-height: 1.2; text-align: center;
+}
+form[name=form_6926340]:not(#_):not(#_) .tier-cta-on { display: none; }
+form[name=form_6926340]:not(#_):not(#_) div#cid_95 .form-radio-item:has(input:checked) .tier-cta {
+  display: flex; background: var(--navy); border-color: var(--navy); color: #fff;
+}
+form[name=form_6926340]:not(#_):not(#_) div#cid_95 .form-radio-item:has(input:checked) .tier-cta-pick { display: none; }
+form[name=form_6926340]:not(#_):not(#_) div#cid_95 .form-radio-item:has(input:checked) .tier-cta-on { display: inline; }
+
+/* amount picker opens under the picked row */
+form[name=form_6926340]:not(#_):not(#_) li.tier-amount { margin: 22px 0 0; padding: 22px 0 0; }
+form[name=form_6926340]:not(#_):not(#_) li.tier-amount .form-input { max-width: 540px; }
+
+@media only screen and (max-width: 860px) {
+  form[name=form_6926340]:not(#_):not(#_) { --tier-cols: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.4fr) 130px; }
+  form[name=form_6926340]:not(#_):not(#_) .tier-cols,
+  form[name=form_6926340]:not(#_):not(#_) div#cid_95 .form-radio-item .tier-body { column-gap: 16px; }
+  form[name=form_6926340]:not(#_):not(#_) .tier-price .tier-to,
+  form[name=form_6926340]:not(#_):not(#_) .tier-price .per { font-size: 14px; }
+  form[name=form_6926340]:not(#_):not(#_) .tier-price .cur,
+  form[name=form_6926340]:not(#_):not(#_) .tier-price b,
+  form[name=form_6926340]:not(#_):not(#_) .tier-price .tier-plus { font-size: 22px; }
+}
+
+@media only screen and (max-width: 760px) {
+  form[name=form_6926340]:not(#_):not(#_) .sec-head { display: block; }
+  form[name=form_6926340]:not(#_):not(#_) h2.sec-title { font-size: 32px; }
+  form[name=form_6926340]:not(#_):not(#_) p.sec-lede { margin-top: 10px; }
+  form[name=form_6926340]:not(#_):not(#_) .tier-cols { display: none; }
+  form[name=form_6926340]:not(#_):not(#_) div#cid_95 .form-radio-item { max-width: none; }
+  form[name=form_6926340]:not(#_):not(#_) div#cid_95 .form-radio-item .tier-body,
+  form[name=form_6926340]:not(#_):not(#_) div#cid_95 .form-radio-item:has(input:checked) .tier-body {
+    grid-template-columns: minmax(0, 1fr); padding: 20px 18px;
+  }
+  form[name=form_6926340]:not(#_):not(#_) .tier-name,
+  form[name=form_6926340]:not(#_):not(#_) .tier-price,
+  form[name=form_6926340]:not(#_):not(#_) .tier-perks,
+  form[name=form_6926340]:not(#_):not(#_) .tier-cta,
+  form[name=form_6926340]:not(#_):not(#_) li.tier-amount { grid-column: 1; grid-row: auto; }
+  form[name=form_6926340]:not(#_):not(#_) .tier-name { order: 1; }
+  form[name=form_6926340]:not(#_):not(#_) .tier-price { order: 2; margin-top: 6px; }
+  form[name=form_6926340]:not(#_):not(#_) .tier-perks { order: 3; margin-top: 14px; }
+  form[name=form_6926340]:not(#_):not(#_) .tier-cta { order: 4; margin-top: 16px; }
+  form[name=form_6926340]:not(#_):not(#_) li.tier-amount { order: 5; }
+}

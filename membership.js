@@ -1,6 +1,6 @@
 /* Membership Form — Chabad of Coronado (form 6926340) */
 /* Loaded from GitHub via jsDelivr. One line on the ChabadOne page:
-   <script src="https://cdn.jsdelivr.net/gh/ClickCoSupport/coronado@main/membership/membership.js"></script> */
+   <script src="https://cdn.jsdelivr.net/gh/ClickCoSupport/coronado@main/membership.js"></script> */
 
 
 /* ---- 1. ChabadOne form redesign loader ---- */
@@ -54,17 +54,18 @@
 })();
 
 /* ---- 2. Membership layout and behaviour ---- */
-/* Membership 2026 — form 6926340 (restructured)
-   Tier chooser  = field 95
-   Tier blurbs   = static HTML in 99 / 116 / 117
-   Amounts       = 102 / 103 / 104, shown by the form when their tier is picked
+/* Membership 2026 — form 6926340 (restructured, level rows)
+   Tier chooser  = field 95 (Chai / Gold / Platinum / Founder Member)
+   Tier blurbs   = static HTML in 99 / 116 / 117 / 119
+   Amounts       = 102 / 103 / 104 / 118, shown by the form when their tier is picked
    Member info   = header 114 through field 40 (gated by checkbox 112)
    Members list  = title 111 + names 107 (marquee) */
 (function () {
   var RANGES = {
-    'member':           { lo: 180,  hi: 539,  amounts: 'cid_102' },
-    'supportingmember': { lo: 540,  hi: 999,  amounts: 'cid_103' },
-    'visionarymember':  { lo: 1000, hi: 5000, amounts: 'cid_104' }
+    'chaimember':     { lo: 180,  hi: 539,   step: 10,  amounts: 'cid_102' },
+    'goldmember':     { lo: 540,  hi: 999,   step: 10,  amounts: 'cid_103' },
+    'platinummember': { lo: 1000, hi: 4999,  step: 10,  amounts: 'cid_104' },
+    'foundermember':  { lo: 5000, hi: 25000, step: 100, amounts: 'cid_118' }
   };
 
   function fire(elm, type) { var e = document.createEvent('HTMLEvents'); e.initEvent(type, true, true); elm.dispatchEvent(e); }
@@ -101,12 +102,22 @@
       perks[pi].insertBefore(tick, perks[pi].firstChild);
     }
 
-    /* 3. Fold each tier's blurb (99/116/117) and amount (102/103/104) into its radio card */
+    /* 3. Fold each tier's blurb (99/116/117/119) and amount (102/103/104/118) into its radio row */
     var TIER_PARTS = [
       { radio: 'input_95_0', blurb: 'id_99',  amount: 'id_102' },
       { radio: 'input_95_1', blurb: 'id_116', amount: 'id_103' },
-      { radio: 'input_95_2', blurb: 'id_117', amount: 'id_104' }
+      { radio: 'input_95_2', blurb: 'id_117', amount: 'id_104' },
+      { radio: 'input_95_3', blurb: 'id_119', amount: 'id_118' }
     ];
+
+    /* column labels above the rows (hidden on phones) */
+    var tierList = form.querySelector('#cid_95 .form-single-column');
+    if (tierList && !form.querySelector('.tier-cols')) {
+      var cols = el('div', 'tier-cols');
+      cols.setAttribute('aria-hidden', 'true');
+      ['Level', 'Monthly gift', 'What\u2019s included'].forEach(function (t) { cols.appendChild(el('span', null, t)); });
+      tierList.parentNode.insertBefore(cols, tierList);
+    }
     for (var tp = 0; tp < TIER_PARTS.length; tp++) {
       (function (part) {
         var radio = form.querySelector('#' + part.radio);
@@ -122,7 +133,10 @@
         var headPart = blurbInner ? blurbInner.querySelector('.tier-head') : null;
         var perksPart = blurbInner ? blurbInner.querySelector('.tier-perks') : null;
         if (headPart) body.appendChild(headPart);
+        /* "Choose Chai", "Choose Gold", ... from the option name */
         var cta = el('span', 'tier-cta');
+        cta.appendChild(el('span', 'tier-cta-pick', 'Choose ' + String(radio.value).replace(/\s*member\s*$/i, '')));
+        cta.appendChild(el('span', 'tier-cta-on', 'Selected'));
         body.appendChild(cta);
         item.appendChild(body);
 
@@ -156,7 +170,7 @@
     }
 
     /* 4. Amount fields: Other box + slider + heading + note + Continue */
-    var amountCids = ['cid_102', 'cid_103', 'cid_104'];
+    var amountCids = ['cid_102', 'cid_103', 'cid_104', 'cid_118'];
     for (var o = 0; o < amountCids.length; o++) {
       (function (cid) {
         var id = cid.replace('cid_', '');
@@ -202,7 +216,7 @@
           wrap.insertBefore(el('div', 'amount-head', 'Choose your monthly amount'), wrap.firstChild);
 
         var slider = document.createElement('input');
-        slider.type = 'range'; slider.min = cfg.lo; slider.max = cfg.hi; slider.step = 10; slider.value = cfg.lo;
+        slider.type = 'range'; slider.min = cfg.lo; slider.max = cfg.hi; slider.step = cfg.step; slider.value = cfg.lo;
         slider.className = 'amount-range';
         slider.setAttribute('aria-label', 'Choose your monthly amount');
         var row = el('div', 'amount-slider'); row.appendChild(slider); wrap.appendChild(row);
@@ -332,7 +346,7 @@
     }
     (function () {
       var watch = [];
-      ['#cid_102 input', '#cid_103 input', '#cid_104 input'].forEach(function (sel) {
+      ['#cid_102 input', '#cid_103 input', '#cid_104 input', '#cid_118 input'].forEach(function (sel) {
         var ns = form.querySelectorAll(sel); for (var i = 0; i < ns.length; i++) watch.push(ns[i]);
       });
       for (var i = 0; i < watch.length; i++) { watch[i].addEventListener('change', update); watch[i].addEventListener('input', update); }
