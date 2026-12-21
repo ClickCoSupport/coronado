@@ -197,7 +197,7 @@
         var presetLabels = wrap.querySelectorAll('.form-radio-item label span');
         for (var pl = 0; pl < presetLabels.length; pl++) {
           var n = num(presetLabels[pl].textContent);
-          if (n && /^\s*\$?\s*[\d,]+(\.\d+)?\s*$/.test(presetLabels[pl].textContent)) presetLabels[pl].textContent = money(n);
+          if (n && /^\s*\$?\s*[\d,]+(\.\d+)?\s*$/.test(presetLabels[pl].textContent)) presetLabels[pl].innerHTML = '<span class="amt-cur">$</span>' + money(n).slice(1);
         }
 
         if (otherRadio && otherInput) {
