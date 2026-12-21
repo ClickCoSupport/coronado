@@ -220,7 +220,7 @@ form[name=form_6926340]:not(#_):not(#_) li#id_74 { margin-top: 0; }
 
 /* ---------- Level rows (Chai / Gold / Platinum / Founder) ---------- */
 /* Brand: Pacific #1a2336 · Golden #c1924c · Lilac #5f7ea8 · Horizon #86a4be · Sandstone #dcd0bc · Pearl #fbf4e9
-   Fonts (Adobe kit fhc4piu): Alverata for headlines, Serenity for body and amounts */
+   Fonts (Adobe kit fhc4piu, loaded by the site): Alverata for headlines, Ariana Pro 600 for body, Serenity for amounts */
 form[name=form_6926340]:not(#_):not(#_) {
   --pacific: #1a2336;
   --golden: #c1924c;
@@ -231,7 +231,8 @@ form[name=form_6926340]:not(#_):not(#_) {
   --pick-shade: #f6ebdb;
   --soft-ink: rgb(26 35 54 / 0.6);
   --head-font: 'alverata', Georgia, serif;
-  --body-font: 'serenity', sans-serif;
+  --body-font: 'ariana-pro', sans-serif;
+  --num-font: 'serenity', sans-serif;
   --panel-x: 32px;
   --tier-cols: 20px minmax(150px, 225px) minmax(190px, 262px) minmax(0, 1fr);
   --tier-gap: 18px;
@@ -249,9 +250,15 @@ form[name=form_6926340]:not(#_):not(#_) li#id_110 h2.sec-title {
 /* the Pearl panel: kicker + column headers + rows */
 form[name=form_6926340]:not(#_):not(#_) li#id_95 {
   display: block; width: 100%; max-width: none; margin: 0; padding: 36px var(--panel-x) 12px;
-  border: 0; border-radius: 24px; background: var(--pearl); font-family: var(--body-font); color: var(--pacific);
+  border: 0; border-radius: 24px; background: var(--pearl); font-family: var(--body-font); font-weight: 600; color: var(--pacific);
 }
 form[name=form_6926340]:not(#_):not(#_) li#id_95 * { font-family: inherit; }
+/* amounts stay in Serenity */
+form[name=form_6926340]:not(#_):not(#_) li#id_95 .tier-price *,
+form[name=form_6926340]:not(#_):not(#_) li#id_95 li.tier-amount .form-radio-item label,
+form[name=form_6926340]:not(#_):not(#_) li#id_95 li.tier-amount .form-radio-item label span,
+form[name=form_6926340]:not(#_):not(#_) li#id_95 .seg-cur,
+form[name=form_6926340]:not(#_):not(#_) li#id_95 input.form-radio-other-input { font-family: var(--num-font); }
 form[name=form_6926340]:not(#_):not(#_) div#label_95,
 form[name=form_6926340]:not(#_):not(#_) div#cid_95 > .form-single-column > .form-radio-item > label { display: none !important; }
 form[name=form_6926340]:not(#_):not(#_) div#cid_95 { display: block; float: none; width: 100%; margin: 0; }
