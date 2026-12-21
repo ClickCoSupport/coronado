@@ -192,6 +192,8 @@ form[name=form_6926340]:not(#_):not(#_) div#cid_74 .form-multiple-column > .clea
 
 /* Payment label text moved under the Credit Card heading */
 form[name=form_6926340]:not(#_):not(#_) .pay-label-moved td { padding: 0 0 10px; }
+/* the card note (label 81) shows only while Credit Card is picked */
+form[name=form_6926340]:not(#_):not(#_) div#cid_81:not(:has(#input_81_creditCard:checked)) tr.pay-label-moved { display: none !important; }
 form[name=form_6926340]:not(#_):not(#_) .pay-label-text { font-size: 15px; line-height: 1.5; color: var(--muted); }
 form[name=form_6926340]:not(#_):not(#_) .pay-label-text label { display: inline; font-weight: 400; }
 
