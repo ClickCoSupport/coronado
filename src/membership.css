@@ -661,3 +661,7 @@ form[name=form_6926340]:not(#_):not(#_) .members-section .member-name::after {
   form[name=form_6926340]:not(#_):not(#_) .members-section .member-name { font-size: 20px; }
   form[name=form_6926340]:not(#_):not(#_) .members-section .member-name::after { margin: 0 20px; }
 }
+
+/* ---------- Page header band ("SUPPORT" + "Monthly Partners/Members"): hidden on this page only ---------- */
+/* .master-content-wrapper is on pages across the site: keep the :has() guard, which needs form 6926340 on the page */
+body:has(form[name=form_6926340]) .master-content-wrapper.g960 { display: none !important; }
