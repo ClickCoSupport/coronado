@@ -130,3 +130,8 @@ body.cce-wide .co_local_menu{display:none!important}
 #cce h3{text-transform:none!important;font-style:normal}
 #cce a.cce-go,#cce a.cce-go:link,#cce a.cce-go:visited,#cce a.cce-go:hover{color:var(--cat-on)!important;text-decoration:none!important;border:0}
 #cce button.cce-pill{text-shadow:none;line-height:1.3}
+
+/* NOT EVENTS. Only here, not in src/ (keep it when refreshing this file from src/).
+   Hides the header band on the membership page (form 6926340) and nowhere else. src/membership.css has the same rule;
+   this copy stops the band flashing on first visits, while the membership loader swaps its own stylesheet. */
+body:has(form[name=form_6926340]) .master-content-wrapper.g960{display:none!important}
