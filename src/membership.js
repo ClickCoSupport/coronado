@@ -54,23 +54,23 @@
 
 /* ---- 2. Membership layout and behaviour ---- */
 /* Membership 2026 — form 6926340 (restructured, level rows)
-   Tier chooser  = field 95 (Chai / Gold / Platinum / Founder Member)
+   Tier chooser  = field 95 (Chai / Gold / Platinum / Visionary Member)
    Tier blurbs   = static HTML in 99 / 116 / 117 / 119
    Amounts       = 102 / 103 / 104 / 118, shown by the form when their tier is picked
    Member info   = header 114 through field 40 (gated by checkbox 112)
    Members list  = title 111 + names 107 (marquee) */
 (function () {
-  /* in order, lowest level first: used to find which level an amount belongs to */
+  /* in order, lowest level first: used to find which level an amount belongs to.
+     Keyed by the radio's id, not its name, so levels can be renamed in the form builder. */
   var RANGES = {
-    'chaimember':     { lo: 180,  hi: 539,      amounts: 'cid_102' },
-    'goldmember':     { lo: 540,  hi: 999,      amounts: 'cid_103' },
-    'platinummember': { lo: 1000, hi: 4999,     amounts: 'cid_104' },
-    'foundermember':  { lo: 5000, hi: Infinity, amounts: 'cid_118' }
+    'input_95_0': { lo: 180,  hi: 539,      amounts: 'cid_102' },
+    'input_95_1': { lo: 540,  hi: 999,      amounts: 'cid_103' },
+    'input_95_2': { lo: 1000, hi: 4999,     amounts: 'cid_104' },
+    'input_95_3': { lo: 5000, hi: Infinity, amounts: 'cid_118' }
   };
 
   function fire(elm, type) { var e = document.createEvent('HTMLEvents'); e.initEvent(type, true, true); elm.dispatchEvent(e); }
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
-  function key(s) { return String(s).replace(/\s|\u00a0/g, '').toLowerCase(); }
   function money(n) { return '$' + Number(n).toLocaleString('en-US'); }
   function num(s) { return parseFloat(String(s).replace(/[^0-9.]/g, '')) || 0; }
 
@@ -259,7 +259,7 @@
     function current() {
       var tier = null;
       for (var i = 0; i < tierRadios.length; i++) if (tierRadios[i].checked) { tier = tierRadios[i]; break; }
-      var cfg = tier ? RANGES[key(tier.value)] : null;
+      var cfg = tier ? RANGES[tier.id] : null;
       if (!tier || !cfg) return null;
       var picked = form.querySelector('#' + cfg.amounts + ' input[type="radio"]:checked');
       var amount = 0;
@@ -272,7 +272,7 @@
     /* the level an amount belongs to, or null if it's below every level */
     function tierFor(amount) {
       for (var k in RANGES) if (RANGES.hasOwnProperty(k) && amount >= RANGES[k].lo && amount <= RANGES[k].hi) {
-        for (var i = 0; i < tierRadios.length; i++) if (key(tierRadios[i].value) === k) return tierRadios[i];
+        for (var i = 0; i < tierRadios.length; i++) if (tierRadios[i].id === k) return tierRadios[i];
       }
       return null;
     }
@@ -362,7 +362,7 @@
       var radio = form.querySelector('#' + radioId);
       if (!radio || !amount) return;
       if (!radio.checked) { radio.checked = true; fire(radio, 'change'); }
-      var cfg = RANGES[key(radio.value)]; if (!cfg) return;
+      var cfg = RANGES[radio.id]; if (!cfg) return;
       var id = cfg.amounts.replace('cid_', '');
       var otherRadio = form.querySelector('#other_' + id);
       var otherInput = form.querySelector('#input_' + id);
@@ -385,7 +385,7 @@
     }
     for (var r = 0; r < tierRadios.length; r++) {
       tierRadios[r].addEventListener('change', function () {
-        var cid = (RANGES[key(this.value)] || {}).amounts;
+        var cid = (RANGES[this.id] || {}).amounts;
         clearAmounts(cid);
         /* no amount is preselected: the summary box appears once they pick one */
         update();
