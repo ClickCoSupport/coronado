@@ -221,13 +221,12 @@ form[name=form_6926340]:not(#_):not(#_) li#id_74 { margin-top: 0; }
 }
 
 /* ---------- Level rows (Chai / Gold / Platinum / Visionary) ---------- */
-/* Brand: Pacific #1a2336 · Golden #d49a33 · Lilac #5e7ea9 · Horizon #86a4bf · Sandstone #dcd0bd · Pearl #faf3e9
+/* Brand: Pacific #1a2336 · Golden #d49a33 · Lilac #5e7ea9 · Horizon #86a4bf (not used on this form) · Sandstone #dcd0bd · Pearl #faf3e9
    Fonts (Adobe kit fhc4piu, loaded by the site): Alverata for titles and level names, Ariana Pro for everything else */
 form[name=form_6926340]:not(#_):not(#_) {
   --pacific: #1a2336;
   --golden: #d49a33;
   --lilac: #5e7ea9;
-  --horizon: #86a4bf;
   --sandstone: #dcd0bd;
   --pearl: #faf3e9;
   --pick-shade: #f6ebdb;
@@ -401,7 +400,7 @@ form[name=form_6926340]:not(#_):not(#_) li.tier-amount input.form-radio-other-in
 }
 form[name=form_6926340]:not(#_):not(#_) li.tier-amount input.form-radio-other-input::-webkit-outer-spin-button,
 form[name=form_6926340]:not(#_):not(#_) li.tier-amount input.form-radio-other-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
-form[name=form_6926340]:not(#_):not(#_) li.tier-amount input.form-radio-other-input::placeholder { color: var(--horizon); font-weight: 500; }
+form[name=form_6926340]:not(#_):not(#_) li.tier-amount input.form-radio-other-input::placeholder { color: var(--lilac); font-weight: 500; }
 
 /* note + Continue (only once a valid amount is picked) */
 form[name=form_6926340]:not(#_):not(#_) .gift-box {
@@ -410,10 +409,10 @@ form[name=form_6926340]:not(#_):not(#_) .gift-box {
 form[name=form_6926340]:not(#_):not(#_) .gift-line { margin: 0; font-size: 14px; font-weight: 400; color: var(--pacific); }
 form[name=form_6926340]:not(#_):not(#_) .amount-go {
   flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; min-width: 166px; min-height: 48px; padding: 0 28px;
-  border-radius: 6px; background: var(--horizon); color: #fff; font-size: 14px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase;
+  border-radius: 6px; background: var(--lilac); color: #fff; font-size: 14px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase;
   cursor: pointer !important; user-select: none; transition: background 0.15s ease;
 }
-form[name=form_6926340]:not(#_):not(#_) .amount-go:hover { background: var(--lilac); }
+form[name=form_6926340]:not(#_):not(#_) .amount-go:hover { background: var(--pacific); }
 
 /* "$2,000 is in the Platinum range. Switch to Platinum Member" */
 form[name=form_6926340]:not(#_):not(#_) .gift-warn { margin-top: 18px; font-size: 14px; color: var(--pacific); }
