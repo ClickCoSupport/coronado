@@ -19,8 +19,8 @@
     styles.textContent =
       "form[name='form_6926340'] {" +
       '  --font-form-main: "Muli", sans-serif;' +
-      '  --primary-form-color: #1b2a5c;' +
-      '  --contrast-form-color: #1b2a5c;' +
+      '  --primary-form-color: #1a2336;' +
+      '  --contrast-form-color: #1a2336;' +
       '  --accent-form-color: #616FA8;' +
       '  --accent-form-light: #fbfbfb;' +
       '  --accent-form-medium: #e4e2db;' +

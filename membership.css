@@ -3,7 +3,7 @@
 /* Membership form — 6926340 (restructured, level rows) */
 
 form[name='form_6926340']:not(#_):not(#_) {
-  --navy: #1b2a5c;
+  --navy: #1a2336;
   --navy-soft: #45507d;
   --light-color: #fbfbfb;
   --card-border: #e4e2db;
@@ -29,7 +29,7 @@ form[name=form_6926340]:not(#_):not(#_) p.sec-lede {
 /* ---------- Collapse to recap beside member info ---------- */
 form[name=form_6926340]:not(#_):not(#_) .member-split { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 28px; align-items: start; width: 100%; }
 form[name=form_6926340]:not(#_):not(#_) .member-aside { position: sticky; top: 90px; }
-form[name=form_6926340]:not(#_):not(#_) .tier-recap { display: none; padding: 20px; border: 1px solid var(--card-border); border-radius: 16px; background: var(--light-color); box-shadow: 0 3px 10px rgba(27,42,92,0.10); }
+form[name=form_6926340]:not(#_):not(#_) .tier-recap { display: none; padding: 20px; border: 1px solid var(--card-border); border-radius: 16px; background: var(--light-color); box-shadow: 0 3px 10px rgba(26,35,54,0.10); }
 form[name=form_6926340]:not(#_):not(#_).tiers-collapsed .tier-recap { display: block; }
 form[name=form_6926340]:not(#_):not(#_) .tier-recap-cap { font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
 form[name=form_6926340]:not(#_):not(#_) .tier-recap-tier { margin-top: 6px; font-size: 20px; font-weight: 700; color: var(--navy); }
@@ -221,15 +221,15 @@ form[name=form_6926340]:not(#_):not(#_) li#id_74 { margin-top: 0; }
 }
 
 /* ---------- Level rows (Chai / Gold / Platinum / Visionary) ---------- */
-/* Brand: Pacific #1a2336 · Golden #c1924c · Lilac #5f7ea8 · Horizon #86a4be · Sandstone #dcd0bc · Pearl #fbf4e9
+/* Brand: Pacific #1a2336 · Golden #d49a33 · Lilac #5e7ea9 · Horizon #86a4bf · Sandstone #dcd0bd · Pearl #faf3e9
    Fonts (Adobe kit fhc4piu, loaded by the site): Alverata for titles and level names, Ariana Pro for everything else */
 form[name=form_6926340]:not(#_):not(#_) {
   --pacific: #1a2336;
-  --golden: #c1924c;
-  --lilac: #5f7ea8;
-  --horizon: #86a4be;
-  --sandstone: #dcd0bc;
-  --pearl: #fbf4e9;
+  --golden: #d49a33;
+  --lilac: #5e7ea9;
+  --horizon: #86a4bf;
+  --sandstone: #dcd0bd;
+  --pearl: #faf3e9;
   --pick-shade: #f6ebdb;
   --soft-ink: rgb(26 35 54 / 0.6);
   --head-font: 'alverata', Georgia, serif;
@@ -310,7 +310,7 @@ form[name=form_6926340]:not(#_):not(#_) .tier-dot {
 }
 form[name=form_6926340]:not(#_):not(#_) div#cid_95 > .form-single-column > .form-radio-item:hover .tier-dot { border-color: var(--golden); }
 form[name=form_6926340]:not(#_):not(#_) div#cid_95 > .form-single-column > .form-radio-item:has(> input:checked) .tier-dot { border: 5px solid var(--golden); }
-form[name=form_6926340]:not(#_):not(#_) div#cid_95 > .form-single-column > .form-radio-item:has(> input:focus-visible) .tier-dot { box-shadow: 0 0 0 4px rgb(193 146 76 / 0.25); }
+form[name=form_6926340]:not(#_):not(#_) div#cid_95 > .form-single-column > .form-radio-item:has(> input:focus-visible) .tier-dot { box-shadow: 0 0 0 4px rgb(212 154 51 / 0.25); }
 
 form[name=form_6926340]:not(#_):not(#_) li#id_95 .tier-name {
   grid-column: 2; grid-row: 1; margin: 0; font-family: var(--head-font); font-size: 26px; font-weight: 400; line-height: 1.2; color: var(--pacific);
@@ -381,7 +381,7 @@ form[name=form_6926340]:not(#_):not(#_) li.tier-amount .form-multiple-column > .
 /* picked tile: warm white, soft Golden border, Golden number one size up, no badge */
 form[name=form_6926340]:not(#_):not(#_) li.tier-amount .form-multiple-column > .form-radio-item:not(.seg-other):has(input:checked),
 form[name=form_6926340]:not(#_):not(#_) li.tier-amount .form-multiple-column > .form-radio-item.seg-other.is-custom {
-  border: 1px solid rgb(193 146 76 / 0.6) !important; background: #fcf7ee !important;
+  border: 1px solid rgb(212 154 51 / 0.6) !important; background: #fcf7ee !important;
 }
 form[name=form_6926340]:not(#_):not(#_) li.tier-amount .form-radio-item:not(.seg-other):has(input:checked) label { font-size: 19px; font-weight: 600; color: var(--golden); }
 form[name=form_6926340]:not(#_):not(#_) .seg-other.is-custom .seg-cur,
@@ -519,7 +519,7 @@ form[name=form_6926340]:not(#_):not(#_) .custom-form-wrap input[type=tel]:focus,
 form[name=form_6926340]:not(#_):not(#_) .custom-form-wrap input[type=number]:focus,
 form[name=form_6926340]:not(#_):not(#_) .custom-form-wrap select:focus,
 form[name=form_6926340]:not(#_):not(#_) .custom-form-wrap textarea:focus {
-  border-color: var(--golden) !important; box-shadow: 0 0 0 3px rgb(193 146 76 / 0.18) !important;
+  border-color: var(--golden) !important; box-shadow: 0 0 0 3px rgb(212 154 51 / 0.18) !important;
 }
 
 /* total */
